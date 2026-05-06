@@ -492,3 +492,7 @@ lut_InitUnsramFirstPage = $B000 ; BANK_STARTUPINFO
 
 
 lut_ClassStartingStats  = $B040 ; BANK_STARTINGSTATS
+
+;; Default respond rate for title screen / combat text delay: single byte 0–7 (UI shows 1–8).
+;; Patched from data_files/classes.yaml (game.default_response_rate). Must stay in PRG bank 0.
+lut_DefaultRespondRate  = $BFF0 ; BANK_STARTUPINFO

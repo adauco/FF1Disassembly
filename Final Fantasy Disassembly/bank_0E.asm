@@ -767,7 +767,7 @@ SetGameEventFlag:
 
 ClearGameEventFlag:
     LDA game_flags, Y  ; get game flags
-    AND #~GMFLG_EVENT  ; clear event bit
+    AND #$FD           ; clear GMFLG_EVENT (~$02)
     STA game_flags, Y  ; write back
     RTS
 
@@ -804,7 +804,7 @@ IsObjectVisible:
 
 HideThisMapObject:
     LDA game_flags, Y        ; get the game flags using object ID as index
-    AND #~GMFLG_OBJVISIBLE   ; flip off the obj visibility flag (hide object)
+    AND #$FE                 ; clear GMFLG_OBJVISIBLE (~$01)
     STA game_flags, Y        ; write it back
 
     LDA #0                   ; kill the object on the map by removing it from the list of
@@ -961,7 +961,7 @@ lut_MapObjTalkJumpTbl:
 HideMapObject:
     STY tmp                   ; back up the object ID
     LDA game_flags, Y
-    AND #~GMFLG_OBJVISIBLE    ; clear the visibility flag for this object
+    AND #$FE                  ; clear GMFLG_OBJVISIBLE (~$01)
     STA game_flags, Y
 
     LDY #0                ; zero Y for loop counter / mapobject indexing
@@ -3451,7 +3451,7 @@ EnterIntroStory:
 
     LDA #0              ; once the intro story exits, shut off the PPU
     STA $4015
-    STA respondrate     ; reset the respond rate
+                        ; respondrate left as set at GameStart (lut_DefaultRespondRate in bank 0)
     RTS                 ;  and exit
 
 
@@ -3575,7 +3575,7 @@ EnterTitleScreen:
     LDA #1                  ; add +1 to rate if right
     BNE :+
        @Left:
-         LDA #-1            ; or -1 if left
+         LDA #$FF            ; or -1 if left
 :   CLC
     ADC respondrate         ; add/subtract 1 from respond rate
     AND #7                  ; mask to wrap it from 0<->7
@@ -3652,13 +3652,13 @@ TitleScreen_DrawRespondRate:
 ;;  strings directly (hence why each string is labelled)
 
 lut_TitleText_Continue:
-  .BYTE $8C,$98,$97,$9D,$92,$97,$9E,$8E,$00
+  .INCBIN "bin/0E_title_continue.bin"
 
 lut_TitleText_NewGame:
-  .BYTE $97,$8E,$A0,$FF,$90,$8A,$96,$8E,$00
+  .INCBIN "bin/0E_title_newgame.bin"
 
 lut_TitleText_RespondRate:
-  .BYTE $9B,$8E,$9C,$99,$98,$97,$8D,$FF,$9B,$8A,$9D,$8E,$00
+  .INCBIN "bin/0E_title_respond_rate.bin"
 
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

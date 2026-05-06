@@ -1,0 +1,31 @@
+# Opening cinematic + title menu (intro story bank $0D; title strings bank $0E).
+# Applied by tools/apply_dialog_yaml.py (run automatically from build_nes.sh).
+#
+# Encoding uses table_standard.tbl (letters, digits, space C1=, punctuation; no : ; accents).
+# intro_story is limited to 224 bytes compressed (DTE). Spanish needs tighter wording than English.
+
+intro_story: |
+  El mundo esta envuelto en 
+  tinieblas.
+
+  El viento se detiene, 
+  el mar se enrojece,
+  la tierra se desmorona.
+
+  La gente solo espera 
+  una profecia.
+
+  "Cuando el mundo esta envuelto 
+  en tinieblas
+  Cuatro Guerreros llegaran..."
+
+  Tras un largo viaje, 
+  cuatro guerreros llegan,
+  cada uno con un ORB.
+
+# Title strings share bank $0E with a full segment; very long lines overflow ld65.
+# Shorter labels keep room for code (respond-rate digit is drawn separately next to this text).
+title_screen:
+  continue: "CONTINUAR"
+  new_game: "EMPEZAR"
+  respond_rate: "RESPUESTA"
