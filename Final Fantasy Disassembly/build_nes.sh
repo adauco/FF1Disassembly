@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Patch bank_00.dat from data_files/classes.yaml, then assemble/link/cat ROM (build_mac.sh).
+# Patch bank_00.dat from YAML, sync edited class *_8192pad.chr → bank_09_data.bin, then assemble/link/cat ROM (build_mac.sh).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -15,4 +15,7 @@ fi
 "$VENV/bin/python" "$ROOT/tools/apply_classes_yaml.py" "$ROOT/data_files/classes.yaml"
 "$VENV/bin/python" "$ROOT/tools/apply_data_yaml.py"
 "$VENV/bin/python" "$ROOT/tools/apply_dialog_yaml.py"
+"$VENV/bin/python" "$ROOT/tools/apply_field_dialogue.py"
+"$VENV/bin/python" "$ROOT/tools/apply_hero_palettes_yaml.py" "$ROOT/data_files/hero_battle_menu_palettes.yaml"
+"$VENV/bin/python" "$ROOT/tools/sync_class_chr_to_bank09.py" --quiet
 bash "$ROOT/build_mac.sh"

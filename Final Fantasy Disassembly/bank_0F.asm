@@ -10346,7 +10346,7 @@ LoadBattleSpritePalettes:
       RTS
 
 @BattleSpritePalettes:
-  .BYTE $0F,$28,$18,$21,  $0F,$16,$30,$36,   $0F,$30,$22,$12,  $0F,$30,$10,$00
+  .INCBIN "bin/0F_battle_sprite_palettes.bin"
 
 
 
@@ -10537,8 +10537,7 @@ DrawCursor:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 lutClassBatSprPalette:
-  .BYTE $01,$00,$00,$01,$01,$00    ; unpromoted classes
-  .BYTE $01,$01,$00,$01,$01,$00    ; promoted classes
+  .INCBIN "bin/0F_class_bat_spr_palette.bin"
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;

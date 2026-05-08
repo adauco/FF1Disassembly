@@ -1,0 +1,57 @@
+# Hero battle / menu sprite palettes (patched by tools/apply_hero_palettes_yaml.py before ca65).
+#
+# Values are NES PPU palette indices: one byte each, 0x00–0x3F (only lower 6 bits matter on hardware).
+# Not sRGB. Avoid 0x?D shades on some TVs; 0xFF is invalid here.
+#
+# --- Battle/menu shared sprite table (16 bytes → bin/0F_battle_sprite_palettes.bin) ---
+# Rows 0–1: used by party sprites. lutClassBatSprPalette picks $00 → row 0 (cool), $01 → row 1 (warm).
+# Rows 2–3: cursor and other UI/battle sprites (palette indices 2 and 3 in OAM). Change only if you intend to.
+#
+# --- Class → warm/cool (12 bytes → bin/0F_class_bat_spr_palette.bin) ---
+# Included from bank_0F (lutClassBatSprPalette) AND bank_0C (lut_InBattleCharPaletteAssign) — same bytes.
+# ROM order: class ids 0–5 base (FT, TH, BB, RM, WM, BM), then 6–11 promoted (KN, NJ, MA, RW, WW, BW).
+# Vanilla: Thief=cool, Ninja=warm (promotion can switch scheme).
+#
+# Provide EITHER class_scheme_lists (two lists) OR class_lut (12 CLS_* keys). Not both.
+
+battle_menu_sprite_palettes:
+  scheme_cool:
+    # vanilla: black ($0F), yellow/gold ($28), brown/ochre ($18), light cyan ($21)
+    colors: [0x0F, 0x28, 0x18, 0x21]
+  scheme_warm:
+    # vanilla: black ($0F), orange-red ($16), white ($30), pale peach ($36)
+    colors: [0x0F, 0x16, 0x30, 0x36]
+    # previous custom — black, brown, ochre, pale peach
+    # colors: [0x0F, 0x08, 0x18, 0x36]
+
+  sprite_rows_cursor_ui:
+    - [0x0F, 0x30, 0x22, 0x12]
+    - [0x0F, 0x30, 0x10, 0x00]
+
+class_scheme_lists:
+  scheme_warm:
+    - CLS_FT
+    - CLS_RM
+    - CLS_WM
+    - CLS_KN
+    - CLS_NJ
+    - CLS_RW
+    - CLS_WW
+  scheme_cool:
+    - CLS_TH
+    - CLS_BB
+    - CLS_BM
+    - CLS_MA
+    - CLS_BW
+
+# Field walking sprite (lut_MapmanPalettes @ bank_00.dat offset 0x03A0).
+# Shared mode (below): same warm/cool assignment as battle (class_scheme_lists). Each class gets
+# scheme_warm.colors or scheme_cool.colors — moving CLS_FT from scheme_warm to scheme_cool updates
+# mapman and battle/menu together. Two pairs only (vanilla-style per-class variation needs mapman_by_class).
+#
+# Alternative: explicit list mapman_by_class: 12 × [byte, byte] (mutually exclusive with scheme_*).
+mapman_field_palettes:
+  scheme_cool:
+    colors: [0x12, 0x17]
+  scheme_warm:
+    colors: [0x16, 0x16]

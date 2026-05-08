@@ -2879,8 +2879,8 @@ lut_WeaponSwingTSA:
 ;;  lut for assigning palettes to in-battle char sprites  [$A03C :: 0x3204C]
 ;;
 lut_InBattleCharPaletteAssign:
-  .BYTE 1, 0, 0, 1, 1, 0
-  .BYTE 1, 1, 0, 1, 1, 0
+  .INCBIN "bin/0F_class_bat_spr_palette.bin"  ; same 12 bytes as bank_0F lutClassBatSprPalette (apply_hero_palettes_yaml.py)
+
   
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;

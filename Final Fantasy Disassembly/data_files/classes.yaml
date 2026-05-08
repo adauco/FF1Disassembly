@@ -39,7 +39,7 @@ game:
 classes:
   - id: 0
     constant: CLS_FT
-    name: PELEADR
+    name: JAGUAR
     stats:
       starting_hp: 45
       strength: 30

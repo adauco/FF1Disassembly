@@ -1,0 +1,2272 @@
+meta:
+  bank: 0A
+  description: NPC field dialogue; keys are editable labels, id is the game string
+    ID (0-255).
+  dialogue_blob_exclusive_end_file_offset: 13446
+  encoding: table_standard.tbl + DTE (bank_0F lut_DTE1/lut_DTE2); text uses \n and
+    \n\n like intro_story.
+  pack_from: hybrid
+  pack_from_help: apply uses verbatim_hex when present (lossless). Delete verbatim_hex
+    on a line to pack only that string from text.
+strings:
+  dlg_000:
+    id: 0
+    verbatim_hex: 97b21c1f471d23c000
+    text: Nothing here.
+  dlg_001:
+    id: 1
+    verbatim_hex: 959290919dffa08a9b9b92989b9c69ff93b83720b605acb1ff95b8aea4abb1be1eb34db31da6bcc00590a4b5af2227411eaeaca7b1a4b3b34005b7ab1a99b51fa62cb6c0ff99af2b3e05aba8afb35925c4c400
+    text: 'LIGHT WARRIORS·c3·c3 Just as
+
+      in Lukahn"s prophecy.
+
+      Garland has kidnapped
+
+      the Princess. Please
+
+      help her!!'
+  dlg_002:
+    id: 2
+    verbatim_hex: 9dab22ae5026433524a4b91faa1b1d0599b51fa62cb6c0ff9db220ac27bc26b505b4b82c2192ff35a7a823a720315ca76605a5b861b71b2e1c1aa63cb71f3ab7c00590b2ffb146bf20b127b0a4ae1a1ca805989b8b9c24ab1f1aa4aaa41fc4c400
+    text: 'Thank you for saving the
+
+      Princess. To aid your
+
+      quest I ordered a bridge
+
+      built to the continent.
+
+      Go now, and make the
+
+      ORBS shine again!!'
+  dlg_003:
+    id: 3
+    verbatim_hex: 9dab1a99b51fa62c1e5f5dbcb605bab2b55ca81ea4a52621bc26c000
+    text: 'The Princess always
+
+      worries about you.'
+  dlg_004:
+    id: 4
+    verbatim_hex: 97b236b11ab726a61d1eb0bc0599b51fa62cb6c4c405959290919dffa08a9b9b92989b9cc5c505a2b2b82db0b325b71f3a21a9b2b2afb6c00592bfff902faf22a7bf33ac4effaeb1b2a6ae05bcb2b8204e6746b1c4c400
+    text: 'No one touches my
+
+      Princess!!
+
+      LIGHT WARRIORS??
+
+      You impertinent fools.
+
+      I, Garland, will knock
+
+      you all down!!'
+  dlg_005:
+    id: 5
+    verbatim_hex: 9cb2bf502620b51a1ca805959290919dffa08a9b9b92989b9cc4059dab22ae5026c000
+    text: 'So, you are the
+
+      LIGHT WARRIORS!
+
+      Thank you.'
+  dlg_006:
+    id: 6
+    verbatim_hex: 9dabac1e959e9d8eff411e623a05b3a4b63e27a74629a9b549ff9ab8a83a05b7b2ff99b51fa62c1ea935ff8280808005bca82fb6c0ff902faf22a72428af1a5b05baaba829ab1aaeaca7b1a4b3b3a82734c00599af2bb61a5e48b3215b201eb0bc05aaaca9b7bf2d21adb8b621b0acaaab21a6b23405acb15922a7bcc000
+    text: 'This LUTE has been
+
+      passed down from Queen
+
+      to Princess for 2000
+
+      years. Garland stole it
+
+      when he kidnapped me.
+
+      Please accept it as my
+
+      gift, it just might come
+
+      in handy.'
+  dlg_007:
+    id: 7
+    verbatim_hex: 97b2babfff662123a4a7bc43355026b505b7b5acb3bf20b127b0a4ae1a1c1a989b8b9c05b6ab1f1aa4aaa41fc000
+    text: 'Now, get ready for your
+
+      trip, and make the ORBS
+
+      shine again.'
+  dlg_008:
+    id: 8
+    verbatim_hex: 8abca8bfff9220b0ff8bacaeae1a1ca80599acb539a8bf203b2455b3b530a8279205a4b01b4121bc2624a655b94ba7b2aab605aba4b91a1c1ab125b91a2843a44805b0a8c00596a4b72cc40590a8b71babb2b61aaf22a7afb8a5a525b6c400
+    text: 'Aye, I am Bikke the
+
+      Pirate, and surprised I
+
+      am that you scurvy dogs
+
+      have the nerve to face
+
+      me.
+
+      Mates!
+
+      Get those landlubbers!'
+  dlg_009:
+    id: 9
+    verbatim_hex: 98aea4bcbf5026ffaab22134c0059da4ae1ab04b9c919299c000
+    text: 'Okay, you got me.
+
+      Take my SHIP.'
+  dlg_010:
+    id: 10
+    verbatim_hex: 92ffba3cbe21a51a22bc42b22305a5b21c25c0ff924fb54930a8c000
+    text: 'I won"t be any more
+
+      bother. I promise.'
+  dlg_011:
+    id: 11
+    verbatim_hex: 8fb2b543acb91abc2b631b1d0599b51fa61a411eb645b3b705b8b1a725ff8ab628b6be24b3a84ec00598b1af4b918e9b8b382233a4ae1a3db0c400
+    text: 'For five years the
+
+      Prince has slept
+
+      under Astos" spell.
+
+      Only HERB can wake him!'
+  dlg_012:
+    id: 12
+    verbatim_hex: 98abbf1b3d1e918e9b8b33ac4e05b5a8af2bb61a1c1a99b51fa61aa9b549058ab628b6be38553ec0ff95b2b2aec40591a82d1e5dae1faa6900
+    text: 'Oh, this HERB will
+
+      release the Prince from
+
+      Astos" curse. Look!
+
+      He is waking·c3·c3'
+  dlg_013:
+    id: 13
+    verbatim_hex: 9dab22ae5026c00599a85e1abaac4eff23b755b11bb2058eafa99522a7c000
+    text: 'Thank you.
+
+      Peace will return to
+
+      ElfLand.'
+  dlg_014:
+    id: 14
+    verbatim_hex: 92b61b3d1ea46723a4b0c569058ab51abc26bf1b1d05959290919dffa08a9b9b92989b9cc5690592b61b3d1ea935ff235fc569059cb2bf201e45aa3aa724a4bcb6bf0592ffaaacb91abc261bab1ab0bc37aca605948ea2c000
+    text: 'Is this a dream?·c3·c3
+
+      Are you, the
+
+      LIGHT WARRIORS?·c3·c3
+
+      Is this for real?·c3·c3
+
+      So, as legend says,
+
+      I give you the mystic
+
+      KEY.'
+  dlg_015:
+    id: 15
+    verbatim_hex: 92ffa9a8a858a91f1ab146c0059dab22ae5026c000
+    text: 'I feel fine now.
+
+      Thank you.'
+  dlg_016:
+    id: 16
+    verbatim_hex: bdc3c3bdc3c300
+    text: z[c3][c3]z[c3][c3]
+  dlg_017:
+    id: 17
+    verbatim_hex: 8ab6281ea726a545c2a64db63e27b8b6c00590b224261cbf1b2e1c1a8ca4b91a4c0596a463abbf1b2e23b75ca8b91a1ca8058c9b98a097c0ff9d1db1bf31b51faa2db705a7ac23a6b7afbc315eae1b2e34c400
+    text: 'Astos double-crossed us.
+
+      Go south, to the Cave of
+
+      Marsh, to retrieve the
+
+      CROWN. Then, bring it
+
+      directly back to me!'
+  dlg_018:
+    id: 18
+    verbatim_hex: 918abfff918abfff918ac4ff9220b0ff8ab628b6bf0594ac2a36a91bab1a8d2faeff8eafb92cc00592ff41b91a96a428bca4be1e8c9ba29c9d8a95bf05a4b127bc2624414effaaacb91a3405b7aba4218c9b98a097bfffb146c4c4c400
+    text: 'HA, HA, HA! I am Astos,
+
+      King of the Dark Elves.
+
+      I have Matoya"s CRYSTAL,
+
+      and you shall give me
+
+      that CROWN, now!!!'
+  dlg_019:
+    id: 19
+    verbatim_hex: 8aff4da6ae31afb2a6aeb605a6b2b137b5b8a657b2294c42bc05a6a4b15fc00592a9ff9236b1af4b41279d979dc000
+    text: 'A rock blocks
+
+      construction of my
+
+      canal.
+
+      If I only had TNT.'
+  dlg_020:
+    id: 20
+    verbatim_hex: 98abbf33b23b25a9b8afc40597aca61aba35aec4ffa22cbf502c05acb1a7a840bf1b3d1e9d979d2d1eadb83705baaba42192ff5a401b2ea91f30ab42bc05a6a4b15fc0ff9746ffa8bba6b8b61a3405baab611a92ff66b71b2eba35aec400
+    text: 'Oh, wonderful!
+
+      Nice work! Yes, yes
+
+      indeed, this TNT is just
+
+      what I need to finish my
+
+      canal. Now excuse me
+
+      while I get to work!'
+  dlg_021:
+    id: 21
+    verbatim_hex: 8fb2b51bab1a959290919d05a08a9b9b92989b9cff9233ac4e42a4ae1aa405b7b5b8af4b45aa3aa72fbc24ba35a7c00591b260b925bf42bc24b8b3b3afbc36a9058a8d8a52979d2d1ea8bb41b83740c000
+    text: 'For the LIGHT
+
+      WARRIORS I will make a
+
+      truly legendary sword.
+
+      However, my supply of
+
+      ADAMANT is exhausted.'
+  dlg_022:
+    id: 22
+    verbatim_hex: 8a8d8a52979dc4c40597b2baff4521b01ab0a4aea805b7ab1ab6ba3527a9355026690591a823bf1bab1aa52c21ba35aeff92be3205a8b925673ca8c00592b72d1eb04baaaca9b7c000
+    text: 'ADAMANT!!
+
+      Now let me make
+
+      the sword for you·c3·c3
+
+      Here, the best work I"ve
+
+      ever done.
+
+      It is my gift.'
+  dlg_023:
+    id: 23
+    verbatim_hex: a0ab251aac1eb04b8c9ba29c9d8a95c50592ffa622be213e1a22bc1c1faa05baac1c26215b69ffa0abb224284505b0bcff8c9ba29c9d8a95c500
+    text: 'Where is my CRYSTAL?
+
+      I can"t see anything
+
+      without it·c3·c3 Who stole
+
+      my CRYSTAL?'
+  dlg_024:
+    id: 24
+    verbatim_hex: a08a9b9b92989b9cc0059ba8b9acb91a1c1a99462536a905b7ab1a989b8b9cc400
+    text: 'WARRIORS.
+
+      Revive the Power of
+
+      the ORBS!'
+  dlg_025:
+    id: 25
+    verbatim_hex: 9dab1a99b51fa61a5a401e918e9b8bc50592be4e1bb5a4a71a1c1ab0b23705b3b2ba25a9b858918e9b8b1b2e6621b0bc058c9ba29c9d8a95315eae690598abc4ff92382224a8a8c4c400
+    text: 'The Prince needs HERB?
+
+      I"ll trade the most
+
+      powerful HERB to get my
+
+      CRYSTAL back·c3·c3
+
+      Oh! I can see!!'
+  dlg_026:
+    id: 26
+    verbatim_hex: a2b26441b91ab12eb0b22305a5b8b61f2c1e1d23c0ff90b2c4c400
+    text: 'You have no more
+
+      business here. Go!!'
+  dlg_027:
+    id: 27
+    verbatim_hex: 8eb925bca5b2a74baeb1461e34c005a0ab39c5c4ffa226beb91a5ab92505aba82f274cff8db5c0ff9eb15ac500
+    text: 'Everybody knows me.
+
+      What?! You"ve never
+
+      heard of Dr. Unne?'
+  dlg_028:
+    id: 28
+    verbatim_hex: 8aff9c958a8bc4c4059dabac1e9c958a8b33ac4e652b27b8b605b7b224b2afb91a1c1a5ca7a7af1a4c05b7ab1a95a8a9a81f30abc4c40597b2babf6530b73a1b2e346900
+    text: 'A SLAB!!
+
+      This SLAB will lead us
+
+      to solve the riddle of
+
+      the Lefeinish!!
+
+      Now, listen to me·c3·c3'
+  dlg_029:
+    id: 29
+    verbatim_hex: 8aaf5868b91faa1bab1faa1e602305a5b2b5b11b2ea7aca8c00597b236b11aa62267a8a92b2134bf05b7ab1a9fa4b0b3ac23c4c400
+    text: 'All living things were
+
+      born to die.
+
+      No one can defeat me,
+
+      the Vampire!!'
+  dlg_030:
+    id: 30
+    verbatim_hex: 9eb61a1cac1e9b988d31a8ab1fa71b1d059fa4b0b3ac23be1e4d49c0ff91aca71faa05a7a8a8b3ff1fb6aca71abc2633ac4e05a9ac3b1bab1a51b8b61a4c1b1d05a8a4b51cbe1e4db7c000
+    text: 'Use this ROD behind the
+
+      Vampire"s room. Hiding
+
+      deep inside you will
+
+      find the cause of the
+
+      earth"s rot.'
+  dlg_031:
+    id: 31
+    verbatim_hex: 92ffa4b0ff8b8a918a969e9dbfff941faa36a905b7ab1a8db5a4aa3cb6c0ff8bb51f473405b3b5b24c36a95026b53826b5a466bf05b7b2ff2348acb91a1c1aab3c3505a7b81ab7b5b81aa02f5c35b6c000
+    text: 'I am BAHAMUT, King of
+
+      the Dragons. Bring me
+
+      proof of your courage,
+
+      to receive the honor
+
+      due true Warriors.'
+  dlg_032:
+    id: 32
+    verbatim_hex: 9dab1a9d8a929536a920ffb5a421b34db92c05bcb25538b255a466c0ff9224414e05aaacb91abc261bab1aab3c3567b8a805b7b5b81aa02f5c35b6c000
+    text: 'The TAIL of a rat proves
+
+      your courage. I shall
+
+      give you the honor due
+
+      true Warriors.'
+  dlg_033:
+    id: 33
+    verbatim_hex: 9dab1aa92644989b8b9cffb14638b2b92505b7ab1aa5af5eaeff989b8b69059db21ba4ae1aa42453b34335ba2fa705acb61b2eaab2315eaeff82808080502b6305acb11bac34c000
+    text: 'The four ORBS now cover
+
+      the black ORB·c3·c3
+
+      To take a step forward
+
+      is to go back 2000 years
+
+      in time.'
+  dlg_034:
+    id: 34
+    verbatim_hex: 9dab1aa5af5eaeff989b8b05aaaf5bb7251e491f26b6afbc69058bb821b1b21c1f4741b3b33ab6c000
+    text: 'The black ORB
+
+      glitters ominously·c3·c3
+
+      But nothing happens.'
+  dlg_035:
+    id: 35
+    verbatim_hex: 9daba421b3acb5391ab7b5a4b3b3a8273405acb11bab1a8b989d9d958ec00592ffbaac4e67b5a4baff98a1a28a958e43b54905b7ab1aa5b2b728b036a91bab1ab6b3b51faa05a9b244bc26c000
+    text: 'That pirate trapped me
+
+      in the BOTTLE.
+
+      I will draw OXYALE from
+
+      the bottom of the spring
+
+      for you.'
+  dlg_036:
+    id: 36
+    verbatim_hex: 9dab22ae5026433524a4b91f4734c0059ba834b0a525c4ff98a1a28a958e33ac4e05aaacb91abc2620acb5c000
+    text: 'Thank you for saving me.
+
+      Remember! OXYALE will
+
+      give you air.'
+  dlg_037:
+    id: 37
+    verbatim_hex: 92ffb0a4a71aa424b8a5b02f1f1a2805b6a4b91a1c1ab025b0a4aca7b6c0ff8bb8b7bf05b7b2ffaab267a8a8b3ff3a26aaab2db705baac4eff23b4b8acb51a98a1a28a958ec000
+    text: 'I made a submarine to
+
+      save the mermaids. But,
+
+      to go deep enough it
+
+      will require OXYALE.'
+  dlg_038:
+    id: 38
+    verbatim_hex: a08a9b9b92989b9cbf5026ff41320598a1a28a958ec0ff9dab1ab025b0a4aca7b605baa45bbf4faf2bb61a1dafb31b1db0c400
+    text: 'WARRIORS, you have
+
+      OXYALE. The mermaids
+
+      wait, please help them!'
+  dlg_039:
+    id: 39
+    verbatim_hex: 9da4ae1a1cac1e8c9e8b8ec0ffa0ac1c2db7bf05bcb2b838221bb522b6a9251b2e1ca8058f95988a9d929790ff8c8a9c9d958ec000
+    text: 'Take this CUBE. With it,
+
+      you can transfer to the
+
+      FLOATING CASTLE.'
+  dlg_040:
+    id: 40
+    verbatim_hex: 99af2b3e6900
+    text: Please·c3·c3
+  dlg_041:
+    id: 41
+    verbatim_hex: 97b236b11ab33fb62c1b3d1e4da4a7c000
+    text: No one passes this road.
+  dlg_042:
+    id: 42
+    verbatim_hex: 92a95026332221b33fb6bfffaaac3205b0a81b1dff9b9e8ba269058cb5b8b1a6abbf38b5b8b1a6abbf38b5b8b1a6abbf05b0b0b0bf2db71ba437a81eb6b22460a8b7c0059bb8a5aca81e2f1ab0bc43a4b935ac53c000
+    text: 'If you want pass, give
+
+      me the RUBY·c3·c3
+
+      Crunch, crunch, crunch,
+
+      mmm, it tastes so sweet.
+
+      Rubies are my favorite.'
+  dlg_043:
+    id: 43
+    verbatim_hex: 90b52b21adb2a5ffb922b4b830ab1faa05b7ab1a8e2fb7abff8f928e978dc0ff9746bf05b7ab1a8facb51a8f928e978d33a4ae2cc005a0ac1c1b3d1e8c8a97988effaab21bb205b7ab1a9f98958c8a9798bf20b127a7a8a92bb705b7aba4218f928e978d20afb6b2c400
+    text: 'Great job vanquishing
+
+      the Earth FIEND. Now,
+
+      the Fire FIEND wakes.
+
+      With this CANOE go to
+
+      the VOLCANO, and defeat
+
+      that FIEND also!'
+  dlg_044:
+    id: 44
+    verbatim_hex: 848080502bb51ea4aab2bf331aafb23705a6b2b1b74daf36a91bab1aa01fa7c005828080502bb51eaf3925331aafb23705b7ab1aa03925bf1b1d298e2fb7abbf05a4b1278facb51aa9b24e4640c0ff9d1d0599b2ba25b61b4121a51fa71bab3005bab2b5afa720b51aaa3ca8c000
+    text: '400 years ago, we lost
+
+      control of the Wind.
+
+      200 years later we lost
+
+      the Water, then Earth,
+
+      and Fire followed. The
+
+      Powers that bind this
+
+      world are gone.'
+  dlg_045:
+    id: 45
+    verbatim_hex: 99b2b6b62cb6acb2294c1bab1a8c9b98a09705acb6ff23b4b8ac23a71b2eb72c21bc26b505a6b255a466c0ff9da4ae1a5b1b2e1ca805b5b2bc5f1babb53ca8bf20b127a5b51faa05a5a4a6ae4f4d4c36a95026b505a6b255a466c0ff9098988dff959e8c94c400
+    text: 'Possession of the CROWN
+
+      is required to test your
+
+      courage. Take it to the
+
+      royal throne, and bring
+
+      back proof of your
+
+      courage. GOOD LUCK!'
+  dlg_046:
+    id: 46
+    verbatim_hex: 9ba834b0a525ff34bfff902faf22a7c505a2b2b844b3b8b14bafb2b71babb2b8aaab215b05aba427a7a8a92b532734c0ff8bb8b7bf05b7ab1a8f26448f928e978d9c243a213405a5a4a6aeff82808080502bb51e1f2805b7ab1ab3a437c000
+    text: 'Remember me, Garland?
+
+      Your puny lot thought it
+
+      had defeated me. But,
+
+      the Four FIENDS sent me
+
+      back 2000 years into
+
+      the past.'
+  dlg_047:
+    id: 47
+    verbatim_hex: 8fb549ff1db51a92243ab71b1d058fb2b8448f928e978d9c1b2e1ca805a9b8b7b823c0ff9dab1a8f928e978d9c33ac4e05b6a8b127b01aa55eae1b2e1d23bf05a4b1a71bab1a9dac34c295b2b2b333ac4e05aab236b1c000
+    text: 'From here I sent the
+
+      Four FIENDS to the
+
+      future. The FIENDS will
+
+      send me back to here,
+
+      and the Time-Loop will
+
+      go on.'
+  dlg_048:
+    id: 48
+    verbatim_hex: 8aa9b725ff82808080502b63bfff9233ac4e05a5a84335aab2b7b73abf203b1b1d059dac34c295b2b2b333ac4e38afb23ec0ff9205baac4e65acb91aa9b223b925bf203b05bcb2b824414eff34a821a7b249c4c400
+    text: 'After 2000 years, I will
+
+      be forgotten, and the
+
+      Time-Loop will close. I
+
+      will live forever, and
+
+      you shall meet doom!!'
+  dlg_049:
+    id: 49
+    verbatim_hex: 9dab1a941faa2d1eafb2b2ae1faa433505b7ab1a959290919dffa08a9b9b92989b9cc0ffa22605a7b2ffb1b22141b3b33a1bb2311a1ca8b005a7b25026c500
+    text: 'The King is looking for
+
+      the LIGHT WARRIORS. You
+
+      do not happen to be them
+
+      do you?'
+  dlg_050:
+    id: 50
+    verbatim_hex: a2a81e9cacb5c4c40592ff62afb22a1b2e1c1a913c350590b82f274cff8ca437af1a8c3c25aca4c000
+    text: 'Yes Sir!!
+
+      I belong to the Honor
+
+      Guard of Castle Coneria.'
+  dlg_051:
+    id: 51
+    verbatim_hex: 99af2b3ec4059ca4b91a1c1a99b51fa62cb6c400
+    text: 'Please!
+
+      Save the Princess!'
+  dlg_052:
+    id: 52
+    verbatim_hex: 9dab22ae50264335ff23b6a6b81faa05b7ab1a99b51fa62cb6c000
+    text: 'Thank you for rescuing
+
+      the Princess.'
+  dlg_053:
+    id: 53
+    verbatim_hex: 95a8aa3aa724a4bcb61bab391b1d05959e9d8e38223123a4ae1bab1aa8b96105aaa453c000
+    text: 'Legend says that the
+
+      LUTE can break the evil
+
+      gate.'
+  dlg_054:
+    id: 54
+    verbatim_hex: 90a4b5af2227b83ea71b2ea51aa405aab2b227aeb1acaaab21b8b157af6900
+    text: 'Garland used to be a
+
+      good knight until·c3·c3'
+  dlg_055:
+    id: 55
+    verbatim_hex: 92b124a4a7b12cb6bf1bab1a9ab8a83a05afb2a6aea8271db53eaf541fb6aca7a8c000
+    text: 'In sadness, the Queen
+
+      locked herself inside.'
+  dlg_056:
+    id: 56
+    verbatim_hex: 9dab1a99b51fa62c1eba3f05afb2b2ae1faa43355026c400
+    text: 'The Princess was
+
+      looking for you!'
+  dlg_057:
+    id: 57
+    verbatim_hex: 9cb2bf502620b51a1ca805959290919dffa08a9b9b92989b9cc500
+    text: 'So, you are the
+
+      LIGHT WARRIORS?'
+  dlg_058:
+    id: 58
+    verbatim_hex: 8db2b1be21a51aaa2340bcc0ffa22605a4af23a4a74b41b91a282eb022bc05baa8a4b33cb61b2ea62fb5bcc000
+    text: 'Don"t be greedy. You
+
+      already have too many
+
+      weapons to carry.'
+  dlg_059:
+    id: 59
+    verbatim_hex: 92ffa4b0ff9322a8bfff9ab8a8a8294c058cb2b125aca4c0ff99af2bb61ab6a4b91ab0bc05a7a4b8aaabb725bfff99b51fa62c1e9c2fa4c000
+    text: 'I am Jane, Queen of
+
+      Coneria. Please save my
+
+      daughter, Princess Sara.'
+  dlg_060:
+    id: 60
+    verbatim_hex: 9dab22ae5026433524a4b91faa0599b51fa62c1e9c2fa4c000
+    text: 'Thank you for saving
+
+      Princess Sara.'
+  dlg_061:
+    id: 61
+    verbatim_hex: 98ab69ff96bc2430b7256900
+    text: Oh·c3·c3 My sister·c3·c3
+  dlg_062:
+    id: 62
+    verbatim_hex: 96bc2430b7252d1ea55eae24a4a9a8c4059dab22ae5026c000
+    text: 'My sister is back safe!
+
+      Thank you.'
+  dlg_063:
+    id: 63
+    verbatim_hex: 9ba8b335b71eb6a4bc1b4121902faf22a705abb2afa7b61bab1a99b51fa62c1e1f20059da8b0b3af1a281bab1ab1351cba2cb7c000
+    text: 'Reports say that Garland
+
+      holds the Princess in a
+
+      Temple to the northwest.'
+  dlg_064:
+    id: 64
+    verbatim_hex: 9eb61a1ca421948ea2c0ff92b1b6aca7a805baaba421bc26431f27baac4e31a805b4b85b1a1dafb3a9b8afc000
+    text: 'Use that KEY. Inside
+
+      what you find will be
+
+      quite helpful.'
+  dlg_065:
+    id: 65
+    verbatim_hex: 848080502bb51ea4aab21b1d059db52bb655bc33a41eafb2a6aea827a5bc05b7ab1ab0bc37aca6ff948ea2c0ff985505a4b1a62c28b51eaaa4b91a1c1a948ea205b7b21bab1a99b51fa61a4cff8eafa99522a705a9b2b524a4a9a8aea8a8b31faac000
+    text: '400 years ago the
+
+      Treasury was locked by
+
+      the mystic KEY. Our
+
+      ancestors gave the KEY
+
+      to the Prince of ElfLand
+
+      for safekeeping.'
+  dlg_066:
+    id: 66
+    verbatim_hex: 9dab301b233f551a4d492db605afb2a6aea827baac1c1bab1ab0bc37ac51af05948ea2c000
+    text: 'This treasure room is
+
+      locked with the mystical
+
+      KEY.'
+  dlg_067:
+    id: 67
+    verbatim_hex: 9dab1a941faa2d1eb6551a1c3905b6b234a7a4bc1bab1a959290919d05a08a9b9b92989b9c33ac4e38491a2805b6a4b91a1c1a99b51fa62cb6bf05adb837201e1fff95b8aea4abb1beb605b3b5b2b31da6bcc000
+    text: 'The King is sure that
+
+      someday the LIGHT
+
+      WARRIORS will come to
+
+      save the Princess,
+
+      just as in Lukahn"s
+
+      prophecy.'
+  dlg_068:
+    id: 68
+    verbatim_hex: 95b8aea4ab2945a9b71bab301b46b1bf05b7b2ffadb21fff3d1ea6b24e2baab82c05a4b7ff8c23b6a63ab7ff95a4aea8c000
+    text: 'Lukahn left this town,
+
+      to join his colleagues
+
+      at Crescent Lake.'
+  dlg_069:
+    id: 69
+    verbatim_hex: 8ab6ff45aa3a27a9b22328afa7bf36b14805a4aaa41f1bab1a989b8b9c24ab1fa8c4c4059ab8aca6aeafbcbf1b2ea9b8afa9ac4e1b1d05afa8aa3aa7bf1ba4ae1a1ca8b01b2e1ca8059da8b0b3af1ab1351c36541d23bf05a4b1a724b7a4b1271f1bab1aa63ab725c000
+    text: 'As legend foretold, once
+
+      again the ORBS shine!!
+
+      Quickly, to fulfill the
+
+      legend, take them to the
+
+      Temple north of here,
+
+      and stand in the center.'
+  dlg_070:
+    id: 70
+    verbatim_hex: 90b21b2e1c1a941faac000
+    text: Go to the King.
+  dlg_071:
+    id: 71
+    verbatim_hex: 92ffa4b0ff8ab5bcaf3cbf1bab1a8d22a625c400
+    text: I am Arylon, the Dancer!
+  dlg_072:
+    id: 72
+    verbatim_hex: 9dabac1e30ff8c3c25aca4bf1b1d05a7b52bb0385bbcc000
+    text: 'This is Coneria, the
+
+      dream city.'
+  dlg_073:
+    id: 73
+    verbatim_hex: 97b2b51c36548c3c25aca465acb92c05a4ffba5ba6abffb1a4342796a428bca4c000
+    text: 'North of Coneria lives
+
+      a witch named Matoya.'
+  dlg_074:
+    id: 74
+    verbatim_hex: 96a428bca4ff411eb3b23505a8bc2cacaaabb7c0ff9cab1a5a40b61b1d058c9ba29c9d8a951bb224a8a8c000
+    text: 'Matoya has poor
+
+      eyesight. She needs the
+
+      CRYSTAL to see.'
+  dlg_075:
+    id: 75
+    verbatim_hex: 96bc59491aac1e99b5a4b9b2aea4bf2005a5a8a4b857a9b8af4f3521a65bbc432f05a8a4b6214cff1d23c000
+    text: 'My home is Pravoka, a
+
+      beautiful port city far
+
+      east of here.'
+  dlg_076:
+    id: 76
+    verbatim_hex: 94a8a86994a8a86900
+    text: Kee·c3·c3Kee·c3·c3
+  dlg_077:
+    id: 77
+    verbatim_hex: 91a8afb3c4ff9dab1a8f928e978dbe1ea6553e05b7b8b55a27b81e1f283139b6c005a0ac1c1bab1a989b8b9c24ab1fac2a05a4b1a8babf36b1a61aa4aaa41f33a805a6a4b124b32baec400
+    text: 'Help! The FIEND"s curse
+
+      turned us into bats.
+
+      With the ORBS shining
+
+      anew, once again we
+
+      can speak!'
+  dlg_078:
+    id: 78
+    verbatim_hex: 9dab1a8f26448f928e978d9c4f462505acb6ff4db2532782808080502b6305a4aab2c0ff9dab1a23a4583aa8b0bc2db605acb11bab391bac34c000
+    text: 'The Four FIENDS power
+
+      is rooted 2000 years
+
+      ago. The real enemy is
+
+      in that time.'
+  dlg_079:
+    id: 79
+    verbatim_hex: a0ab3a1bab1a84ff989b8b9c38b2b92505b7ab1aa5af5eaeff989b8bff1f1b1d05a6a8b1b72536a91bab1ab35f5ea8bf05b7ab1a9dacb01a90391aa62236b33ac000
+    text: 'When the 4 ORBS cover
+
+      the black ORB in the
+
+      center of the palace,
+
+      the Time Gate can open.'
+  dlg_080:
+    id: 80
+    verbatim_hex: a2b2b842b8371bb5a432af315eaeff1f05b7acb01a82808080502b63c0ff9746bf05baac1c1bab1a989b8b9c24ab1fac2abf05b6b722271f1bab1a9dacb01a9039a8c000
+    text: 'You must travel back in
+
+      time 2000 years. Now,
+
+      with the ORBS shining,
+
+      stand in the Time Gate.'
+  dlg_081:
+    id: 81
+    verbatim_hex: a0a820231b1d43ac3265b237059c94a2ffa08a9b9b92989b9cc0ff848080502b6305a4aa2eba1aa539b7af4020aaa41f3705b7ab1a51b8b61a4c1bab1aba35afa7beb605a7a837b5b8a6573cc000
+    text: 'We are the five lost
+
+      SKY WARRIORS. 400 years
+
+      ago we battled against
+
+      the cause of the world"s
+
+      destruction.'
+  dlg_082:
+    id: 82
+    verbatim_hex: 9dab22ae5026c0ffa01aa73cbe215a4005b7b2311aa4a9b5a4ac274c4facb5392c05a4b1bcb0b223c000
+    text: 'Thank you. We don"t need
+
+      to be afraid of pirates
+
+      anymore.'
+  dlg_083:
+    id: 83
+    verbatim_hex: 92ff41b91a2c51b3a827a9b5490596a8afb0b23bbfff1f1bab1aba2cb7c00596bc1b4629ac1e1f1bb526a545c00599af2bb61a1dafb31b1db0c4c400
+    text: 'I have escaped from
+
+      Melmond, in the west.
+
+      My town is in trouble.
+
+      Please help them!!'
+  dlg_084:
+    id: 84
+    verbatim_hex: 9dab1a8eaf321e68b91a5e4db6b605b7ab1ab62bc0ff96a428bca4be1e918e9b8b05acb61bab1a3cafbc1bab1faa1bab3905baac4e33a4ae1a1ca8ac4499b51f48c000
+    text: 'The Elves live across
+
+      the sea. Matoya"s HERB
+
+      is the only thing that
+
+      will wake their Prince.'
+  dlg_085:
+    id: 85
+    verbatim_hex: 9dab301b4629411e623a05acb1b9a4a7a827a54bb3acb5392cc000
+    text: 'This town has been
+
+      invaded by pirates.'
+  dlg_086:
+    id: 86
+    verbatim_hex: 9cabacb31ea6222428b336b1afbc20b705b3b2b5b7b6c0ff9d1db51a2f1ab1b205b3b2b5b71e1f1bab1ab1b2b51cc000
+    text: 'Ships can stop only at
+
+      ports. There are no
+
+      ports in the north.'
+  dlg_087:
+    id: 87
+    verbatim_hex: 91a8afb3c400
+    text: Help!
+  dlg_088:
+    id: 88
+    verbatim_hex: 9dab251a2f1ab0224ba722aa2526b605b0b2b137251e1f1bab1ab62bc0058ba838a423a9b8afc400
+    text: 'There are many dangerous
+
+      monsters in the sea.
+
+      Be careful!'
+  dlg_089:
+    id: 89
+    verbatim_hex: 8ab6281eb3b8b71bab1a99b51fa61a2805b6afa8a8b3c00599af2b3ec4ff9ca4b91a3db0c400
+    text: 'Astos put the Prince to
+
+      sleep.
+
+      Please! Save him!'
+  dlg_090:
+    id: 90
+    verbatim_hex: 9dab1a99b51fa61aac1ea45daea8c4059dab22ae5026242eb0b8a6abc000
+    text: 'The Prince is awake!
+
+      Thank you so much.'
+  dlg_091:
+    id: 91
+    verbatim_hex: 9dab1a8ca4b91a4cff8dba2fa92d1e3905b7ab1aba2c213a274c1bab1a8aafa7ac059ca8a4c000
+    text: 'The Cave of Dwarf is at
+
+      the west end of the Aldi
+
+      Sea.'
+  dlg_092:
+    id: 92
+    verbatim_hex: a0ac1c2621ba2fb11faabfff8ab628b605a4b7b75eaea82726b538a43745c0ff98550599b51fa61a5d1eafa4ac27b83b252005a6b8b53ebf20b12726b51b233fb8b5bc05b5a4b1b65eae40c000
+    text: 'Without warning, Astos
+
+      attacked our castle. Our
+
+      Prince was laid under a
+
+      curse, and our treasury
+
+      ransacked.'
+  dlg_093:
+    id: 93
+    verbatim_hex: 92b72d1eb6a4aca71b1db51aac1ea405baacb7a6ab33ab2e411e918e9b8b9cc00592ff6268a8b91a1ca4211d44b1a43405acb6690596a428bca4c400
+    text: 'It is said there is a
+
+      witch who has HERBS.
+
+      I believe that her name
+
+      is·c3·c3
+
+      Matoya!'
+  dlg_094:
+    id: 94
+    verbatim_hex: 92b61b41215bc5ff9dab1a918e9b8b1bb205b6a4b91a1c1a99b51f48c500
+    text: 'Is that it? The HERB to
+
+      save the Prince?'
+  dlg_095:
+    id: 95
+    verbatim_hex: 9dab1a99b51fa61aaea8a8b3b61b1d05b0bc37aca6ff948ea2ffb8b157af1b1d05a6b2b01faa36a91b1d05959290919dffa08a9b9b92989b9cc000
+    text: 'The Prince keeps the
+
+      mystic KEY until the
+
+      coming of the
+
+      LIGHT WARRIORS.'
+  dlg_096:
+    id: 96
+    verbatim_hex: 96a4bca51a5bbe1e3caf4bb5b8b026b5bf05a5b8b7bfff921bab1fae1bab1a51b83e05b2a9204e4f4da545b01e301bb205a5a84326b1271f1b1d38a43236a90596a463abc000
+    text: 'Maybe it"s only rumour,
+
+      but, I think the cause
+
+      of all problems is to
+
+      be found in the cave of
+
+      Marsh.'
+  dlg_097:
+    id: 97
+    verbatim_hex: 9ca4b91a264499b51f48c400
+    text: Save our Prince!
+  dlg_098:
+    id: 98
+    verbatim_hex: 98b84499b51fa61aba3f1bb205a5a8a6491a1c1a941faa36a9058eafa99522a7c000
+    text: 'Our Prince was to
+
+      become the King of
+
+      ElfLand.'
+  dlg_099:
+    id: 99
+    verbatim_hex: 95b22a20aa2e923322a7a823a71bb205b7ab1a9735b7abba2cb7c0ff9243263b05a4b120b1a6ac3a215137af1a1c3905baa41eb6b224b3b2b2aebcbfff92ff45a9b705acb034a7ac39a8afbcc000
+    text: 'Long ago I wandered to
+
+      the Northwest. I found
+
+      an ancient castle that
+
+      was so spooky, I left
+
+      immediately.'
+  dlg_100:
+    id: 100
+    verbatim_hex: 8ab6281e411e62a829a7a8a92bb740c50599a85e1abaac4effb146ff23b755b11bb2058eafa99522a7c000
+    text: 'Astos has been defeated?
+
+      Peace will now return to
+
+      ElfLand.'
+  dlg_101:
+    id: 101
+    verbatim_hex: 8ab6281eba2bb51ea46730aab830a8bf05a4b127af55ae1e1f24a8a6afb8b6ac3cc000
+    text: 'Astos wears a disguise,
+
+      and lurks in seclusion.'
+  dlg_102:
+    id: 102
+    verbatim_hex: 9dab1a99b51fa61ab0b8b6215daea805b6b23cbfff351bab1ab3462536a905b7ab1a8d2faeff8eafa933ac4e05a7b2b01f39a8c400
+    text: 'The Prince must wake
+
+      soon, or the power of
+
+      the Dark Elf will
+
+      dominate!'
+  dlg_103:
+    id: 103
+    verbatim_hex: 95a8aa3aa724a4bc1e22ff8a929b9c91929905acb63155ac4024b234ba1d23c000
+    text: 'Legend says an AIRSHIP
+
+      is buried somewhere.'
+  dlg_104:
+    id: 104
+    verbatim_hex: 9cba35a71e22a720b5b0351eb0a4a7a805b2a92461b925202305b9a8b54bb346a8b5a9b8afc000
+    text: 'Swords and armors made
+
+      of silver are
+
+      very powerful.'
+  dlg_105:
+    id: 105
+    verbatim_hex: 92ffa62224a81aa4ff51b91aa4a5b23205b7ab1aa623b6a63ab769059db21bab1ab1351c36a91b1d05b9b2afa622b2bf1b1db51abc2633ac4e05a9ac3b1bab1a8f95988a9d8e9bc000
+    text: 'I can see a cave above
+
+      the crescent·c3·c3
+
+      To the north of the
+
+      volcano, there you will
+
+      find the FLOATER.'
+  dlg_106:
+    id: 106
+    verbatim_hex: 92b11bab1aa72c2521b6261c36a905b7ab1aa623b6a63ab7bf24b234b7ab1faa05acb6ffa8b025aa1faa43b54931a8af4605b7ab1ab622a769059eb61a1c1a8f95988a9d8e9bc400
+    text: 'In the desert south of
+
+      the crescent, something
+
+      is emerging from below
+
+      the sand·c3·c3
+
+      Use the FLOATER!'
+  dlg_107:
+    id: 107
+    verbatim_hex: 9dab1a99b51fa61ab0b8b6215daea805b6b23cbfff351bab1a8d2faeff8eafa905baac4e67491f39a8c400
+    text: 'The Prince must wake
+
+      soon, or the Dark Elf
+
+      will dominate!'
+  dlg_108:
+    id: 108
+    verbatim_hex: 92beb065b2b2ae1faa43351b1d058f95988a9d8e9bc0ff92be4e31a821baac1c05acb7ff923826af27a9afb23905a4b1bc1c1faac000
+    text: 'I"m looking for the
+
+      FLOATER. I"ll bet with
+
+      it I could float
+
+      anything.'
+  dlg_109:
+    id: 109
+    verbatim_hex: 98af2797255ca6ae2d1ea4ffb925bc05b5a8b6b3a8a6b7a4a5af1a8dba2fa9c000
+    text: 'Old Nerrick is a very
+
+      respectable Dwarf.'
+  dlg_110:
+    id: 110
+    verbatim_hex: 9daba421b6263bc50597a8b55ca6ae2d1ea7acaaaa1faa2005a6a4b15fc000
+    text: 'That sound?
+
+      Nerrick is digging a
+
+      canal.'
+  dlg_111:
+    id: 111
+    verbatim_hex: 8dba2f321ea62224a81a1f1b1d05a7a4b5aec400
+    text: 'Dwarves can see in the
+
+      dark!'
+  dlg_112:
+    id: 112
+    verbatim_hex: 8dac27bc26ff34a8219cb0ac1cbf05b2b8b531af5eaeb6b0ac1cc500
+    text: 'Did you meet Smith,
+
+      our blacksmith?'
+  dlg_113:
+    id: 113
+    verbatim_hex: a0ac1c1bab1a8c9ba29c9d8a95bfffa832b105b7ab1aa5af1f27a62224a8a8c0058ab6281eb628af1aac21a9b5490596a428bca4c000
+    text: 'With the CRYSTAL, even
+
+      the blind can see.
+
+      Astos stole it from
+
+      Matoya.'
+  dlg_114:
+    id: 114
+    verbatim_hex: 9dab1a2bb51c2d1e4db7b71faa05b6af46afbc43b5491bab1aba2cb76900
+    text: 'The earth is rotting
+
+      slowly from the west·c3·c3'
+  dlg_115:
+    id: 115
+    verbatim_hex: 9dab1a2bb51c2d1e23b9acb91faac4059dab22aeb61b2ebc26bf05959290919dffa08a9b9b92989b9cc400
+    text: 'The earth is reviving!
+
+      Thanks to you,
+
+      LIGHT WARRIORS!'
+  dlg_116:
+    id: 116
+    verbatim_hex: 9dab1ade69a5b5a4484521a62205b3b5b253a621bc26bf65acaea805a4b5b035c000
+    text: 'The @B·c3·c3bracelet can
+
+      protect you, like
+
+      armor.'
+  dlg_117:
+    id: 117
+    verbatim_hex: 98abbf67ac27bc2624a81a1c3905a6a4b15fc5ff98af2797255ca6ae1bb5b8afbc05acb6ffaa23a4211fa7a840c000
+    text: 'Oh, did you see that
+
+      canal? Old Nerrick truly
+
+      is great indeed.'
+  dlg_118:
+    id: 118
+    verbatim_hex: 95b22a20aab2bfff8c3c25aca4beb6059db52bb655bc24a4a9a8aab82fa74005b7ab1ab8b61a4cff9d979dc000
+    text: 'Long ago, Coneria"s
+
+      Treasury safeguarded
+
+      the use of TNT.'
+  dlg_119:
+    id: 119
+    verbatim_hex: 91b8b5b5a4bcc4c400
+    text: Hurray!!
+  dlg_120:
+    id: 120
+    verbatim_hex: c3c39d8c8e958e9cff8bff919c9e99058affb0a4aaaca624b3a84ec500
+    text: '[c3][c3]TCELES B HSUP
+
+      A magic spell?'
+  dlg_121:
+    id: 121
+    verbatim_hex: 9dab1a9fa4b0b3acb51a4c1bab1a8e2f1c058ca4b91aac1e372baf1faa1b1d0599b2ba2536a91bab1a2bb51cc005a0a8ff5aa827bc26441dafb3c000
+    text: 'The Vampire of the Earth
+
+      Cave is stealing the
+
+      Power of the earth.
+
+      We need your help.'
+  dlg_122:
+    id: 122
+    verbatim_hex: 96a8afb03c275d1e3ca61aa405a5a8a4b857a9b8af1b46b1c000
+    text: 'Melmond was once a
+
+      beautiful town.'
+  dlg_123:
+    id: 123
+    verbatim_hex: 9dab1a9d5b2233ab2e68321e1f05b7ab1ab7b8b15a582bb71e66b0b6c00591a865b2321e9b9e8b928e9cc000
+    text: 'The Titan who lives in
+
+      the tunnel eats gems.
+
+      He loves RUBIES.'
+  dlg_124:
+    id: 124
+    verbatim_hex: 9dab1a9fa4b0b3acb51aac1eaa3ca8bf31b8b705b7ab1a2bb5b7ab383cb71fb82c1bb205b5b2b7c0ffa0412151b8b62c1bab30c500
+    text: 'The Vampire is gone, but
+
+      the earth continues to
+
+      rot. What causes this?'
+  dlg_125:
+    id: 125
+    verbatim_hex: 92beb020432fb025c000
+    text: I"m a farmer.
+  dlg_126:
+    id: 126
+    verbatim_hex: 9dab1a8e2f1cff8ca4b91aac1e3c05b7ab1ab33a1fb6b8afa42426b7abba2cb705b2a91bab301b46b1c000
+    text: 'The Earth Cave is on
+
+      the peninsula southwest
+
+      of this town.'
+  dlg_127:
+    id: 127
+    verbatim_hex: 95b2b2aec4ff9dab1a8e2f1cff989b8b2db605b6ab1fac2a20aaa4acb1c000
+    text: 'Look! The Earth ORB is
+
+      shining again.'
+  dlg_128:
+    id: 128
+    verbatim_hex: 9dab301b46295d1e1fb9a4a7a827a5bc05b7ab1a9fa4b0b3ac23c0ff9dab1a8caf1faca605baa41ea72cb74dbc40203b1b1d05b7b2ba295d1ea6553ea7c000
+    text: 'This town was invaded by
+
+      the Vampire. The Clinic
+
+      was destroyed and the
+
+      town was cursed.'
+  dlg_129:
+    id: 129
+    verbatim_hex: 8ab51abc261b1d05959290919dffa08a9b9b92989b9cc500
+    text: 'Are you the
+
+      LIGHT WARRIORS?'
+  dlg_130:
+    id: 130
+    verbatim_hex: 99a4b6b61babb526aaab1bab1a9d5b22beb6059db8b15aafbf1b1db124261c1bb205a9acb1279c2fa7a4bf1bab1a9ca466c000
+    text: 'Pass through the Titan"s
+
+      Tunnel, then south to
+
+      find Sarda, the Sage.'
+  dlg_131:
+    id: 131
+    verbatim_hex: 9dab1a9fa4b0b3acb51aac1eaa3ca8bf31b8b705b7ab1a2bb5b7ab24574eff4db7b6c56900
+    text: 'The Vampire is gone, but
+
+      the earth still rots?·c3·c3'
+  dlg_132:
+    id: 132
+    verbatim_hex: 92b11bab1ab1351c2529ba35afa7bf05b7ab251a3ca61a5d1ea405b3b5b2b6b325261ea6acb961acbd39ac3cbf05a5b821b1462d21ac1eb5b81fb6c000
+    text: 'In the northern world,
+
+      there once was a
+
+      prosperous civilization,
+
+      but now it is ruins.'
+  dlg_133:
+    id: 133
+    verbatim_hex: 92a91bab1a989b8b36548e2f1c05a5a8aa1fb61bb224ab1f1aa4aaa41fbf05b7ab1a2bb5b7ab24414eff23b9ac32c000
+    text: 'If the ORB of Earth
+
+      begins to shine again,
+
+      the earth shall revive.'
+  dlg_134:
+    id: 134
+    verbatim_hex: 959290919dffa08a9b9b92989b9c69059dab22aeb61b2ebc26bf1bab1a2bb51c05acb631a8aa1fb1ac2a1b2e23b9ac326900
+    text: 'LIGHT WARRIORS·c3·c3
+
+      Thanks to you, the earth
+
+      is beginning to revive·c3·c3'
+  dlg_135:
+    id: 135
+    verbatim_hex: 9daba8bc24a4bc1bab1a22a6ac3ab705b3a8b2b3af1ab83ea7202428b11a2805b0a4ae1a1ca8acb5243db343afb239c000
+    text: 'They say the ancient
+
+      people used a stone to
+
+      make their ship float.'
+  dlg_136:
+    id: 136
+    verbatim_hex: 9891c4ff8a298a929b9c919299c4059dab1aa9a4a5451e2f1ab7b5b8a8bf2db705b5a8a44e4ba8bb30b7b6c4c400
+    text: 'OH! An AIRSHIP!
+
+      The fables are true, it
+
+      really exists!!'
+  dlg_137:
+    id: 137
+    verbatim_hex: 9ca4b5a7a467b2a81eb1b221a92bb51b1d05a8b9611e4c1bab1a5132c000
+    text: 'Sarda does not fear the
+
+      evils of the cave.'
+  dlg_138:
+    id: 138
+    verbatim_hex: a0a84ebf33a84e6905a2b26441b91a62a6491aa91fa805a0a4b55c35b6c000
+    text: 'Well, well·c3·c3
+
+      You have become fine
+
+      Warriors.'
+  dlg_139:
+    id: 139
+    verbatim_hex: 92ffa4b0ff93acb0c0ff964bab491a301b1d058dba2f549fac4ea466bf31b8219220b005aba8b51a1fb92c57aa391faac000
+    text: 'I am Jim. My home is the
+
+      Dwarf Village, but I am
+
+      here investigating.'
+  dlg_140:
+    id: 140
+    verbatim_hex: a0a8bf1bab1a9d60afb91a9ca4aa2cbf05baa8b51aaf2b271db51aa5bc1b1d05b6b72f1e2227b34db31da6bcc000
+    text: 'We, the Twelve Sages,
+
+      were lead here by the
+
+      stars and prophecy.'
+  dlg_141:
+    id: 141
+    verbatim_hex: 98b1a61a1c1a989b8b9c24ab1f4005baac1c1bab1ab3462536548e2f1cbf05a0ac3bbfff8fac23bf20b127a03925c0059dab1aa926448f928e978d9c24a8acbd4005b7abb2b61a994625b6c000
+    text: 'Once the ORBS shined
+
+      with the power of Earth,
+
+      Wind, Fire, and Water.
+
+      The four FIENDS seized
+
+      those Powers.'
+  dlg_142:
+    id: 142
+    verbatim_hex: 8ea4b51cbfffa01fa7bfff8fac23bf203b05a0a4b72569059dab1aba35af27ac1ea526b127a5bc05b7ab2c1aa92644994625b6c000
+    text: 'Earth, Wind, Fire, and
+
+      Water·c3·c3
+
+      The world is bound by
+
+      these four Powers.'
+  dlg_143:
+    id: 143
+    verbatim_hex: 8ea4a6abffa84534b1b7be1eb3462505a9b2a6b83e1ea4215b1e8aafb72fc00595b2a639a8bf20b127a6b5b8b6ab1b1d058fac3aa7c0ff9d1db11b2eb0a4aea805acb724ab1fa8bf4faf5e1a1c1a989b8b05b2b11bab1a8aafb72f2d21aab82fa740c400
+    text: 'Each element"s power
+
+      focuses at its Altar.
+
+      Locate, and crush the
+
+      Fiend. Then to make
+
+      it shine, place the ORB
+
+      on the Altar it guarded!'
+  dlg_144:
+    id: 144
+    verbatim_hex: 8fb2b8448f928e978d9c20b51aa53a213c05b7ab1aba35afa7be1ea72cb7b5b8a6573cc005828080502bb51ea4aab2bf1bab1a8f928e978d05b2a9ffa01fa71b2b3427baac1c1bab3905b2a91bab1aa039251b2ea72cb74dbc05a6acb961acbd39ac3cc000
+    text: 'Four FIENDS are bent on
+
+      the world"s destruction.
+
+      200 years ago, the FIEND
+
+      of Wind teamed with that
+
+      of the Water to destroy
+
+      civilization.'
+  dlg_145:
+    id: 145
+    verbatim_hex: 9dab1a8e2f1cff8f928e978d38a4b8b62c05b7ab1a4d214cff2644af22a7c000
+    text: 'The Earth FIEND causes
+
+      the rot of our land.'
+  dlg_146:
+    id: 146
+    verbatim_hex: 9dab1a8facb51a8f928e978d33ac4e05a5b8b529a8b925bc1c1f47b8b3c400
+    text: 'The Fire FIEND will
+
+      burn everything up!'
+  dlg_147:
+    id: 147
+    verbatim_hex: 8ab65026ff23b628b51a68aaabb71bb205b7ab1a989b8b9cbf331abaac4eff23b92baf05b0b2b51a3ea623b7b6bf4faf2bb61a3ea805b8b6ff23b32bb740afbcc000
+    text: 'As you restore light to
+
+      the ORBS, we will reveal
+
+      more secrets, please see
+
+      us repeatedly.'
+  dlg_148:
+    id: 148
+    verbatim_hex: 959290919dffa08a9b9b92989b9cbf05b2b1af4bbc26382242a4ae1a1ca805989b8b9c24ab1f1aa4aaa41fc4c400
+    text: 'LIGHT WARRIORS,
+
+      only you can make the
+
+      ORBS shine again!!'
+  dlg_149:
+    id: 149
+    verbatim_hex: 9ab8aca6aeafbcbf31a8a9351aa44e2db605a5b8b5b1b7bf59b8b5b5bc1b2e90b8b5aab8059fb2afa622b2203b2428b31b1d058f928e978d36548fac23c000
+    text: 'Quickly, before all is
+
+      burnt, hurry to Gurgu
+
+      Volcano and stop the
+
+      FIEND of Fire.'
+  dlg_150:
+    id: 150
+    verbatim_hex: 9dab1a9da8b0b3af1a4cff8f928e978d9c2db605acb11bab1aa63ab72536a91b1d058fb2b8448aafb72fb6c0ff9dab1a573405aba41ea6491a28672cb74dbc1b1d05b6b255a61a4cffa8b961c000
+    text: 'The Temple of FIENDS is
+
+      in the center of the
+
+      Four Altars. The time
+
+      has come to destroy the
+
+      source of evil.'
+  dlg_151:
+    id: 151
+    verbatim_hex: a0ac1c1bab1aa92644989b8b9c05b6ab1fac2a20aaa4acb11bab1a9dac340590a4b71aa622311aa54dae3ac0ff9d1d05b7b5b81a3aa8b0bc2d1e82808080502b6305acb11bab1ab3a437c000
+    text: 'With the four ORBS
+
+      shining again the Time
+
+      Gate can be broken. The
+
+      true enemy is 2000 years
+
+      in the past.'
+  dlg_152:
+    id: 152
+    verbatim_hex: 9dab1aba35af275d1eb6b8a7a73aafbc05b7abb546291f28673035a725c005a2b2b842b8b62123b628b51a5bc000
+    text: 'The world was suddenly
+
+      thrown into disorder.
+
+      You must restore it.'
+  dlg_153:
+    id: 153
+    verbatim_hex: 9dacb01aac1e23b32bb71faac00592b1ff35a7251b2ea523a4ae1b1d059dac34c295b2b2b3502642b83705a8afacb01f391a1c1a3aa8b0bc33abb205a6b2b1b74daf1ea9b549ff82808080502b6305acb11bab1ab3a437c000
+    text: 'Time is repeating.
+
+      In order to break the
+
+      Time-Loop you must
+
+      eliminate the enemy who
+
+      controls from 2000 years
+
+      in the past.'
+  dlg_154:
+    id: 154
+    verbatim_hex: 9cb2343c1ab7b5a432af45278280808005bca82fb61b2e1c1ab3a437c0ff9d1d05a9b2b8448f928e978d9c33251ab63ab705a9b2b5ba2f271f1bac34c0ff9dabb23e058f928e978d9c1bab23393a1bb205a7a8374dbc1bab1aba35afa71bb2a7a4bcc000
+    text: 'Someone travelled 2000
+
+      years to the past. The
+
+      four FIENDS were sent
+
+      forward in time. Those
+
+      FIENDS threaten to
+
+      destroy the world today.'
+  dlg_155:
+    id: 155
+    verbatim_hex: 92ff3e1ab146c0059cb2343c1abaabb21bb5a4324e4005a5a4a6aeff82808080502bb51e301b1d05a6a4b8b61a4c1bab1aba35afa7beb605a7a837b5b8a6573cc0ff8aa9b725ff8280808005bca82f1eab1abaac4e1bb5a432af05a5a4a6ae20aaa41f69059dab3a20aaa41f699dab3a20aaa41f6900
+    text: 'I see now.
+
+      Someone who travelled
+
+      back 2000 years is the
+
+      cause of the world"s
+
+      destruction. After 2000
+
+      years he will travel
+
+      back again·c3·c3
+
+      Then again·c3·c3Then again·c3·c3'
+  dlg_156:
+    id: 156
+    verbatim_hex: 9dacb01abaac4eff23b32b215b3eafa905a8b9254b82808080502b63c0058bb52bae1bab1a9dac34c295b2b2b3c400
+    text: 'Time will repeat itself
+
+      every 2000 years.
+
+      Break the Time-Loop!'
+  dlg_157:
+    id: 157
+    verbatim_hex: 92b11bab1a9da8b0b3af1a4cff8f928e978d9c05a4b51a1c1a23b0a41fac2aff9c94a205a08a9b9b92989b9cc0ff9d1dbc4326aaabb705b7ab1a8f928e978d9c203b20b51ab14605a5a4b7b6c400
+    text: 'In the Temple of FIENDS
+
+      are the remaining SKY
+
+      WARRIORS. They fought
+
+      the FIENDS and are now
+
+      bats!'
+  dlg_158:
+    id: 158
+    verbatim_hex: a0a842b8b621b83e43354836b1afbc05a9b244adb8b621b355b3b2b62cc000
+    text: 'We must use force only
+
+      for just purposes.'
+  dlg_159:
+    id: 159
+    verbatim_hex: 8fb2b51ba829bc2bb51e924f4da54005a9b2b51bab1a8f95988a9d8e9bc0ff8c8a97988e05b1b2b51cbf1b2e1c1a92a61a8ca432c000
+    text: 'For ten years I probed
+
+      for the FLOATER. CANOE
+
+      north, to the Ice Cave.'
+  dlg_160:
+    id: 160
+    verbatim_hex: 92ffa4b0ff95b8aea4abb1c00597b2ba204eff45aa3aa71e22a705b3b5b2b31da6bc33ac4e31a805a9b8afa9ac4e40c0ff98b844b3a41c593f05a5a8a829a7a8a6aca740c000
+    text: 'I am Lukahn.
+
+      Now all legends and
+
+      prophecy will be
+
+      fulfilled. Our path has
+
+      been decided.'
+  dlg_161:
+    id: 161
+    verbatim_hex: 959290919dffa08a9b9b92989b9cbf5026382205a7b22db7c400
+    text: 'LIGHT WARRIORS, you can
+
+      do it!'
+  dlg_162:
+    id: 162
+    verbatim_hex: 96bc314d1c25ff8db5c0ff9eb1b11aab3f05b6b7b8a7aca82795a8a9a81f30abbf1b1d05afa42ab8a4aa1a4c1bab1a9c94a205a08a9b9b92989b9cc0ff9254ab1a41a71b1d059c958a8bbf591aa626afa71b2ba6ab2db7c000
+    text: 'My brother Dr. Unne has
+
+      studied Lefeinish, the
+
+      language of the SKY
+
+      WARRIORS. If he had the
+
+      SLAB, he could teach it.'
+  dlg_163:
+    id: 163
+    verbatim_hex: 9cb22f1b2eb0bc314d1c25ff9eb15a05baac1c1bab1a9c958a8bc400
+    text: 'Soar to my brother Unne
+
+      with the SLAB!'
+  dlg_164:
+    id: 164
+    verbatim_hex: 91a4b91abc264326b12798a1a28a958ec500
+    text: Have you found OXYALE?
+  dlg_165:
+    id: 165
+    verbatim_hex: a2b26441b91a45aab6c400
+    text: You have legs!
+  dlg_166:
+    id: 166
+    verbatim_hex: 96bcff45aa1e2f1aa52bb857a9b8afc40592b7be1eb62eb1aca61a28ff413205afa8aab6c000
+    text: 'My legs are beautiful!
+
+      It"s so nice to have
+
+      legs.'
+  dlg_167:
+    id: 167
+    verbatim_hex: 9eb1a7253d4ebf1bab1a8c2fa4b9220596a43725bfff41a724b2341c1faa05b9a8b5bc24b7b522666900
+    text: 'Underhill, the Caravan
+
+      Master, had something
+
+      very strange·c3·c3'
+  dlg_168:
+    id: 168
+    verbatim_hex: 9eb15758828080502bb51ea4aab21b1d0596a8b5b0a4aca71e6832271f1b1d059cabb51fa8c0ff9d1db1bfff1f43ac2305a4b1a724b0b2aea8bf2d21b6a4b1aec0ff9d1d0596a8b5b0a4aca7b6c56900
+    text: 'Until 200 years ago the
+
+      Mermaids lived in the
+
+      Shrine. Then, in fire
+
+      and smoke, it sank. The
+
+      Mermaids?·c3·c3'
+  dlg_169:
+    id: 169
+    verbatim_hex: 9eb15758828080502bb51ea4aab2bf1b1d0599b2ba253654a0392531b526aaabb705b8b6ffaab2b227a935b7b85ac000
+    text: 'Until 200 years ago, the
+
+      Power of Water brought
+
+      us good fortune.'
+  dlg_170:
+    id: 170
+    verbatim_hex: 9dab1ab346253654a03925c4c40597b2babfff26b53826b1b7b5bc33ac4e05b3b5b2b6b32565acae1a62a9b223c000
+    text: 'The power of Water!!
+
+      Now, our country will
+
+      prosper like before.'
+  dlg_171:
+    id: 171
+    verbatim_hex: 92ffb6a4baff8b8a918a969e9dbf31b8b7bf1bb205a5a8593cb223a7201ea41bb5b8a805baa4b55c35ff9242b8b62123b755b105baac1c4f4d4c36a942bc05a6b255a466c000
+    text: 'I saw BAHAMUT, but, to
+
+      be honored as a true
+
+      warrior I must return
+
+      with proof of my
+
+      courage.'
+  dlg_172:
+    id: 172
+    verbatim_hex: a0a84ebf33a84e690592ff3e1abc26ff41b91a623a05abb2b1b223a7c000
+    text: 'Well, well·c3·c3
+
+      I see you have been
+
+      honored.'
+  dlg_173:
+    id: 173
+    verbatim_hex: 8ab93f21bc1aaf22a7afb8a5a525b6c4059cb7a44b26214c421a5dbcc000
+    text: 'Avast ye landlubbers!
+
+      Stay out of me way.'
+  dlg_174:
+    id: 174
+    verbatim_hex: 96bc43a41c25ffb5b8b1b61b1d05a6a4b5a4b922c0ff911aac1e41b91faa2005a6afb2b61a2621b65f1ab12bb51b1d05b2a4b6ac1e1f1bab1aba2cb725b105a7a8b625b7c000
+    text: 'My father runs the
+
+      caravan. He is having a
+
+      close out sale near the
+
+      oasis in the western
+
+      desert.'
+  dlg_175:
+    id: 175
+    verbatim_hex: 94b2b31abeb6a4bcb6be591ab6a4ba2005b6ab1fac2a36a5ada8a621a9a44ec000
+    text: 'Kope "says" he saw a
+
+      shining object fall.'
+  dlg_176:
+    id: 176
+    verbatim_hex: 8fa4a5451eb6a4bc1b4121ba1db105b7ab1ab6abb51f1ab622aebf4222bc05b7b52bb655a81eba251aafb237c0058aafb6b2bf1b1dbc1ba84e36a92005a6b5bcb357a62428b11ab3af39a8c000
+    text: 'Fables say that when
+
+      the shrine sank, many
+
+      treasures were lost.
+
+      Also, they tell of a
+
+      cryptic stone plate.'
+  dlg_177:
+    id: 177
+    verbatim_hex: 96bcffb1a4b01aac1e94b2b3a8c00592ffb6a4ba2d21b1351cbfffb12bb51b1d05baa4b725a9a44ec0ff8ba868a8b91a34c4ff9205b7ab1fae2d215d1ea4ff4da5b2b7c000
+    text: 'My name is Kope.
+
+      I saw it north, near the
+
+      waterfall. Believe me! I
+
+      think it was a robot.'
+  dlg_178:
+    id: 178
+    verbatim_hex: 9dab301b4629b83ea71b2e6205b3b5b2b6b325261e828080502b6305a4aab2c000
+    text: 'This town used to be
+
+      prosperous 200 years
+
+      ago.'
+  dlg_179:
+    id: 179
+    verbatim_hex: 97b2c4059daba421ac1eadb83720b105b8b1b8b6a4a5af1ab6a4b0b345c000
+    text: 'No!
+
+      That is just an
+
+      unusable sample.'
+  dlg_180:
+    id: 180
+    verbatim_hex: 92a9331aa622b1b22123aaa41f1b1d0599b2ba253654a03925bf331abaac4e05a5a8a6491aa5b8a5a5af2cbf1b1db105a7acb6a4b3b32bb5c000
+    text: 'If we cannot regain the
+
+      Power of Water, we will
+
+      become bubbles, then
+
+      disappear.'
+  dlg_181:
+    id: 181
+    verbatim_hex: 8ab51a60ffaab21faa1b2e62a6b23405a5b8a5a5af2cc500
+    text: 'Are we going to become
+
+      bubbles?'
+  dlg_182:
+    id: 182
+    verbatim_hex: 8ab665b22a20b61bab1a8f928e978d36a905a0a4b72565acb92cbf33a8690598abbf31b22eabb2b2c000
+    text: 'As long as the FIEND of
+
+      Water lives, we·c3·c3
+
+      Oh, boo hoo.'
+  dlg_183:
+    id: 183
+    verbatim_hex: a2b26441b91a23b6b3b23b4005b7b2ff34c4c400
+    text: 'You have responded
+
+      to me!!'
+  dlg_184:
+    id: 184
+    verbatim_hex: 9dabac1e301bab1a9cabb51fa8beb61bb2b305a9afb235c0ff9dab1a8f928e978d36a905a0a4b725bfff949b8a948e9765ac321e3c05b7ab1aa5b2b728b043afb235c000
+    text: 'This is the Shrine"s top
+
+      floor. The FIEND of
+
+      Water, KRAKEN lives on
+
+      the bottom floor.'
+  dlg_185:
+    id: 185
+    verbatim_hex: 92ffb6b8b3b3b2b61abc2620b51a1ca805afa8aa3aa72fbc6900
+    text: 'I suppose you are the
+
+      legendary·c3·c3'
+  dlg_186:
+    id: 186
+    verbatim_hex: 99af2bb61ab6a4b91a1c1ab62bbf05a4b127b0a4ae1a1c1a989b8b24ab1fa805a4aaa41fc400
+    text: 'Please save the sea,
+
+      and make the ORB shine
+
+      again!'
+  dlg_187:
+    id: 187
+    verbatim_hex: 97b2babfff35a725ff411e23b755b140c0059dab1ab62b33ac4e311aa41e5b05baa41e62a9b223bf312bb857a9b8afc000
+    text: 'Now, order has returned.
+
+      The sea will be as it
+
+      was before, beautiful.'
+  dlg_188:
+    id: 188
+    verbatim_hex: 96bc435c3a278d2fb5bcaf333ab71bb205b7ab1aaf22a7bf1b1d295ab92505b5a8b755b140c0ff92beb91a4cb73a05bab23ba82327ba4121aba4b3b33a40690596a4bc62bf24ab1aaa23baff45aa1e22a705baa4afae4020baa4bcc500
+    text: 'My friend Darryl went to
+
+      the land, then never
+
+      returned. I"ve often
+
+      wondered what happened·c3·c3
+
+      Maybe, she grew legs and
+
+      walked away?'
+  dlg_189:
+    id: 189
+    verbatim_hex: 9eb16268a8b9a4a545c4c405a2b2b838223123a41ca805b8b1a725ba3925c5c40592beb02db0b323b63ea7c400
+    text: 'Unbelievable!!
+
+      You can breathe
+
+      underwater?!
+
+      I"m impressed!'
+  dlg_190:
+    id: 190
+    verbatim_hex: 9db2ffb8b1afb2a6ae1bab1a96acb5a466059db2ba251bab1a95a8a9a81f30ab05b8b6402042b8b6ac51af1b3ca8c000
+    text: 'To unlock the Mirage
+
+      Tower the Lefeinish
+
+      used a musical tone.'
+  dlg_191:
+    id: 191
+    verbatim_hex: 9dabac1ea7b2352d1eafb2a6aea827a5bc05b7ab1ab0bc37aca6ff948ea2c000
+    text: 'This door is locked by
+
+      the mystic KEY.'
+  dlg_192:
+    id: 192
+    verbatim_hex: 9dab301b4629ac1e90a4aca46900
+    text: This town is Gaia·c3·c3
+  dlg_193:
+    id: 193
+    verbatim_hex: 91a4b91abc2631a83a1b2e1ca805a6acb7bc24261c36541d23c5ff9205adb8b621a622b1b221b83b253722a705a4ffba35a724b3b2ae3a1b1d23c00592ff41b91abab23ba82327baab3905afa42ab8a4666900
+    text: 'Have you been to the
+
+      city south of here? I
+
+      just cannot understand
+
+      a word spoken there.
+
+      I have wondered what
+
+      language·c3·c3'
+  dlg_194:
+    id: 194
+    verbatim_hex: 95a8aa3aa724a4bcb61bab1a9c94a205a08a9b9b92989b9c4345ba20a526b7bf05aba8b51a22a71baba823bf43b5492005a6a437af1a3daaabff1f1bab1ab6aebcc000
+    text: 'Legend says the SKY
+
+      WARRIORS flew about,
+
+      here and there, from a
+
+      castle high in the sky.'
+  dlg_195:
+    id: 195
+    verbatim_hex: 92ffb6a4ba20ffb6ab1fac2a36a5ada8a6b705a9afbc1faa1b462fa7b61bab1a2b37c000
+    text: 'I saw a shining object
+
+      flying towards the east.'
+  dlg_196:
+    id: 196
+    verbatim_hex: 9eb16268a8b9a4a545c405a2b2b820b51ab2b8b7b6aca725b6bf05b5acaaabb7c50591b2ba67ac27bc26ff66b71b3d1ea92f05b1b2b51cc500
+    text: 'Unbelievable!
+
+      You are outsiders,
+
+      right?
+
+      How did you get this far
+
+      north?'
+  dlg_197:
+    id: 197
+    verbatim_hex: 95a821b01a3ea869ffa22cbf1b1d2305baa41ea44fb54c2cb6351bab3905b6b7b8a7aca82795a8a9a81f30abc000
+    text: 'Let me see·c3·c3 Yes, there
+
+      was a professor that
+
+      studied Lefeinish.'
+  dlg_198:
+    id: 198
+    verbatim_hex: 98b1afbc2043a4acb5bc382267b5a4ba0598a1a28a958e43b5491bab1ab6b3b51faac000
+    text: 'Only a fairy can draw
+
+      OXYALE from the spring.'
+  dlg_199:
+    id: 199
+    verbatim_hex: 8eb925bc3c1a1c1faeb61b1d05b7b2ba25ff1fffa2a4abb1acae55b0058da8b62521ac1ea442acb5a466c00592ffbab23b256900
+    text: 'Everyone thinks the
+
+      tower in Yahnikurm
+
+      Desert is a mirage.
+
+      I wonder·c3·c3'
+  dlg_200:
+    id: 200
+    verbatim_hex: 91a4b5a74b41b5bf502620b51a28b205afa453c4ff92ff8b989d9d958e8d1b1d05a9a4acb5bc203b24b2af271db51bb22005a6a4b5a4b922c000
+    text: 'Hardy har, you are too
+
+      late! I BOTTLED the
+
+      fairy and sold her to a
+
+      caravan.'
+  dlg_201:
+    id: 201
+    verbatim_hex: 95a8aa3aa71eb6a4bc1bab391b1d05a6a437af1a1f1bab1aba2c21ac1ea405b3af5e1a281b2c21a626b5a466c000
+    text: 'Legends say that the
+
+      castle in the west is a
+
+      place to test courage.'
+  dlg_202:
+    id: 202
+    verbatim_hex: c5b5a8bab2991ba42547a8b9a4abffb8b2bc368d00
+    text: ?rewoP taerg evah uoy oD
+  dlg_203:
+    id: 203
+    verbatim_hex: a0ab39beb61b4121a54d49ffb8b31bb2c50592b7beb61b5fae1faa315eaeba2fa7b6c400
+    text: 'What"s that broom up to?
+
+      It"s talking backwards!'
+  dlg_204:
+    id: 204
+    verbatim_hex: 9dab1aa9a4acb5bc20b71bab1ab6b3b51faa05baa41eaeaca7b1a4b3b340c000
+    text: 'The fairy at the spring
+
+      was kidnapped.'
+  dlg_205:
+    id: 205
+    verbatim_hex: a0ac1c1b3d1e8c9192968e5026382205a8b1b7251bab1a96acb5a4aa1a9d4625c000
+    text: 'With this CHIME you can
+
+      enter the Mirage Tower.'
+  dlg_206:
+    id: 206
+    verbatim_hex: 9dab1a96acb5a4aa1a9d4625333f1b1d05aaa4535dbc1b2e2644ab491a1f05b7ab1ab6aebcc000
+    text: 'The Mirage Tower was the
+
+      gateway to our home in
+
+      the sky.'
+  dlg_207:
+    id: 207
+    verbatim_hex: 848080502bb51ea4aab2bf331a41a720b105a4a7b9224827a6acb961acbd39ac3cc00598b8441f5323b621ba3f1b1d05b8b1acb9253ec4c400
+    text: '400 years ago, we had an
+
+      advanced civilization.
+
+      Our interest was the
+
+      universe!!'
+  dlg_208:
+    id: 208
+    verbatim_hex: 95b869b3a469c50595b869b3a469c500
+    text: 'Lu·c3·c3pa·c3·c3?
+
+      Lu·c3·c3pa·c3·c3?'
+  dlg_209:
+    id: 209
+    verbatim_hex: a0a820231b1dff95a8a9a81f30abc00598b1af4b26b531b5a4b92c21625134059c94a2ffa08a9b9b92989b9cc0ffa226b5058a929b9c919299333f1b1dac63c000
+    text: 'We are the Lefeinish.
+
+      Only our bravest became
+
+      SKY WARRIORS. Your
+
+      AIRSHIP was theirs.'
+  dlg_210:
+    id: 210
+    verbatim_hex: 9dab1a8f95988a9d929790ff8c8a9c9d958e690598b8b520b1a62c28b51e6832a705b7aba823c0ff9dab1a96acb5a4aa1a9d462505acb61bab1a3ab7b52248c000
+    text: 'The FLOATING CASTLE·c3·c3
+
+      Our ancestors lived
+
+      there. The Mirage Tower
+
+      is the entrance.'
+  dlg_211:
+    id: 211
+    verbatim_hex: 8ab71bab1a57b01a4c05a7a837b5b8a6573c20ff45aa3a27ba3f05a5b2b5b169ffff9229848080502b63bf05a08a9b9b92989b9c33ac1cff989b8b9c33ac4e05a4b3b32bb51bb224a4b91a26b505b3a8b2b345ffc0058ab51abc26c56900
+    text: 'At the time of
+
+      destruction a legend was
+
+      born·c3·c3  In 400 years,
+
+      WARRIORS with ORBS will
+
+      appear to save our
+
+      people .
+
+      Are you?·c3·c3'
+  dlg_212:
+    id: 212
+    verbatim_hex: a0a84326aaab21baac1cff9d928a529dbf05a5b821ba251ab8b1b6b8a6a62cb6a9b8afc0059dab1a8f928e978dffb146ff1f41a55bb605b2b8448f95988a9d929790ff8c8a9c9d958ec000
+    text: 'We fought with TIAMAT,
+
+      but were unsuccessful.
+
+      The FIEND now inhabits
+
+      our FLOATING CASTLE.'
+  dlg_213:
+    id: 213
+    verbatim_hex: 98b844af3f21a9acb91aa02f5c35b605afa8a9b71b2ea91fa71bab1a51b83e05b2a91bab1aba35afa7be1ea7a851bcc005a0a8ff94b1461b1d4b6832bf31b8b7bf05a4b63139b6c000
+    text: 'Our last five Warriors
+
+      left to find the cause
+
+      of the world"s decay.
+
+      We Know they live, but,
+
+      as bats.'
+  dlg_214:
+    id: 214
+    verbatim_hex: a0a8ffae5aba1bab3920ffaa233905b3b2ba25383cb74d4e401b1d058f928e978d9cc0ff985543acb91aa5b5a4b92cb705a0a4b55c351e45a9b7bfff5ab9251bb205b5a8b755b1c000
+    text: 'We knew that a great
+
+      power controlled the
+
+      FIENDS. Our five bravest
+
+      Warriors left, never to
+
+      return.'
+  dlg_215:
+    id: 215
+    verbatim_hex: a0a8ff41324f3f3e273c1b1d05afa8aa3aa71ea9b549ffaa3a2539ac3c05b7b2ffaa3a2539ac3cc0ff8bb82184808005bca82f1e41b91a51b83e2726b505b0a8b035ac2c1b2ea9a4a7a8c000
+    text: 'We have passed on the
+
+      legends from generation
+
+      to generation. But 400
+
+      years have caused our
+
+      memories to fade.'
+  dlg_216:
+    id: 216
+    verbatim_hex: 98abbf1bab1a959290919dffa08a9b9b92989b9cc4c4059dab1a45aa3a27301bb5b8a8c400
+    text: 'Oh, the LIGHT WARRIORS!!
+
+      The legend is true!'
+  dlg_217:
+    id: 217
+    verbatim_hex: 9eb15758848080502bb51ea4aa2e6005a6b2b1b74d4e401bab1a99462536a905b7ab1aa01fa7c0ff9d3d1e3aa4a5af4005b8b61bb224b8b6b33aa71bab1a51374505acb11bab1aa4acb5c000
+    text: 'Until 400 years ago we
+
+      controlled the Power of
+
+      the Wind. This enabled
+
+      us to suspend the castle
+
+      in the air.'
+  dlg_218:
+    id: 218
+    verbatim_hex: 9dab1ab346253654a01f27ba3f05b7a4aea829a54b9d928a529dc000
+    text: 'The power of Wind was
+
+      taken by TIAMAT.'
+  dlg_219:
+    id: 219
+    verbatim_hex: 91a8b51a68a81e8eb5a75ca6ae05ffffffff888387ffc2ff88868605ffffffffffff9bc092c099c000
+    text: "Here lies Erdrick\n    837 - 866\n      R.I.P."
+  dlg_220:
+    id: 220
+    verbatim_hex: 92ffbab23b252da91bab1a4da5b2b7b605b0a4a71aa54b26b520b1a62c286305a4b51a37ac4e42b2b91faac500
+    text: 'I wonder if the robots
+
+      made by our ancestors
+
+      are still moving?'
+  dlg_221:
+    id: 221
+    verbatim_hex: 9dab1a8f95988a9d929790ff8c8a9c9d958e05a9afb2391e3daaabff1f1b1d05b6aebcbf24a8a8b01faaafbc20b0b22a05b7ab1a372fb6c000
+    text: 'The FLOATING CASTLE
+
+      floats high in the
+
+      sky, seemingly among
+
+      the stars.'
+  dlg_222:
+    id: 222
+    verbatim_hex: 98b11a4cffb81e2c51b3a827baac1c05a4ff8c9e8b8ec0ff911aa9afb239a827a92f05b7b21bab1aba2cb7c000
+    text: 'One of us escaped with
+
+      a CUBE. He floated far
+
+      to the west.'
+  dlg_223:
+    id: 223
+    verbatim_hex: 9db522b6b335b72536b32539ac3c05b5a8b4b8acb5a81ea4ff8c9e8b8ec000
+    text: 'Transporter operation
+
+      requires a CUBE.'
+  dlg_224:
+    id: 224
+    verbatim_hex: 8ab51abc261bab1ab0a43725c500
+    text: Are you the master?
+  dlg_225:
+    id: 225
+    verbatim_hex: a2b2b8382265b2b2ae36b821b2b92505b7ab1aba35af27a9b5491bab3005baac3b46c000
+    text: 'You can look out over
+
+      the world from this
+
+      window.'
+  dlg_226:
+    id: 226
+    verbatim_hex: 92a9502620b51aa5b5a4b91a3a26aaabbf05b7b54b34a8b71faa1bab1a941faa36a905b7ab1a8db5a4aa3cb6bfff8b8a918a969e9dc000
+    text: 'If you are brave enough,
+
+      try meeting the King of
+
+      the Dragons, BAHAMUT.'
+  dlg_227:
+    id: 227
+    verbatim_hex: 9eb1b3b54c5ba4a5af1aa5b8b61f2cb605acb6ffb1b2b7204fb55e57a61a4c1b1d058db5a4aa3c1e4cff8c2fa7aca4c000
+    text: 'Unprofitable business
+
+      is not a practice of the
+
+      Dragons of Cardia.'
+  dlg_228:
+    id: 228
+    verbatim_hex: 95b22a20aab2bfff8db5a4aa3c1e22a705abb8b0221e6832a7203b1bb5a4a74005b7b2661c25c000
+    text: 'Long ago, Dragons and
+
+      humans lived and traded
+
+      together.'
+  dlg_229:
+    id: 229
+    verbatim_hex: a2b2b820b51ab1b2b720a9b5a4ac274c05b0a8c5c5059dab3abfff9220b02db0b323b63ea7c400
+    text: 'You are not afraid of
+
+      me??
+
+      Then, I am impressed!'
+  dlg_230:
+    id: 230
+    verbatim_hex: 9ca81abc26b5435e1ab8b33c1b1d05a6afa822333925c0ff914667acb5b7bcc4058cb234c4ffa03fab5026b543a448c400
+    text: 'See your face upon the
+
+      clean water. How dirty!
+
+      Come! Wash your face!'
+  dlg_231:
+    id: 231
+    verbatim_hex: a0a82023ffaab21faa1b2e1ca8058ca437af1a4cff98b5a72baf1b2e1ca805b1b2b51c2b37c0ff9d1db51a6033ac4e05b7a837bf20b127a5b51faa315eae05b3b5b24c365426b53826b5a466c000
+    text: 'We are going to the
+
+      Castle of Ordeal to the
+
+      northeast. There we will
+
+      test, and bring back
+
+      proof of our courage.'
+  dlg_232:
+    id: 232
+    verbatim_hex: 9dab1ab34d4c36a95026b505a6b255a4aa1ab0acaaab216205a4b1bc1c1faac000
+    text: 'The proof of your
+
+      courage might be
+
+      anything.'
+  dlg_233:
+    id: 233
+    verbatim_hex: 91a4b91abc26ff34218b8a918a969e9dbf05b7ab1a8db5a4aab229941faac5ff91a805abb2b135b61babb2b61abaac1c05a6b255a4aa1a3f1bb5b8a805baa4b55c35b6c000
+    text: 'Have you met BAHAMUT,
+
+      the Dragon King? He
+
+      honors those with
+
+      courage as true
+
+      warriors.'
+  dlg_234:
+    id: 234
+    verbatim_hex: 98b1afbc1bab1aa626b5a466261e3c2c05a5b51faa315eae1bab1ab34d4c36a905b7aba8acb53826b5a466c000
+    text: 'Only the courageous ones
+
+      bring back the proof of
+
+      their courage.'
+  dlg_235:
+    id: 235
+    verbatim_hex: 98b1a61a1f1bab1ab1351cbf1b1d2305baa8b51aa52bb857a9b8af4f5f5e2c05a4b127a5ac4734a641b1ac51af05a6a437af2cc000
+    text: 'Once in the north, there
+
+      were beautiful palaces
+
+      and big mechanical
+
+      castles.'
+  dlg_236:
+    id: 236
+    verbatim_hex: 9dabac1e30ff8b8a918a969e9dbeb6ff4d49c000
+    text: This is BAHAMUT"s room.
+  dlg_237:
+    id: 237
+    verbatim_hex: 8b8a918a969e9dffb925aca9ac2c1b1d05b7b5b81aa626b5a4aa1a4c204ec000
+    text: 'BAHAMUT verifies the
+
+      true courage of all.'
+  dlg_238:
+    id: 238
+    verbatim_hex: 9dabac1e30201b49a5c000
+    text: This is a tomb.
+  dlg_239:
+    id: 239
+    verbatim_hex: 9dabac1e302033a84ec0ffa22605b0acaaabb71bab1fae1bab391b1d2305acb624b2341c1faa1bb22db769058bb8211f435e215b2d1eadb83705a4b1ff35a71f2fbc33a84ec000
+    text: 'This is a well. You
+
+      might think that there
+
+      is something to it·c3·c3
+
+      But in fact it is just
+
+      an ordinary well.'
+  dlg_240:
+    id: 240
+    verbatim_hex: 92b11bab1ab7233f551aa5b2bbbf05bcb2b843b2b83b69010200
+    text: 'In the treasure box,
+
+      you found·c3·c3
+
+
+      [item:0]'
+  dlg_241:
+    id: 241
+    verbatim_hex: 8ca4b1be21abb2afa720b1bcb0b223c000
+    text: Can"t hold anymore.
+  dlg_242:
+    id: 242
+    verbatim_hex: 9dab1ab7233f551aa5b2bb2db605a8b0b3b7bcc400
+    text: 'The treasure box is
+
+      empty!'
+  dlg_243:
+    id: 243
+    verbatim_hex: 9dab1a8aafb72f36a91bab1a8e2f1cc000
+    text: The Altar of the Earth.
+  dlg_244:
+    id: 244
+    verbatim_hex: 9dab1a8aafb72f36a91bab1a8fac23c000
+    text: The Altar of the Fire.
+  dlg_245:
+    id: 245
+    verbatim_hex: 9dab1a8aafb72f36a91bab1aa03925c000
+    text: The Altar of the Water.
+  dlg_246:
+    id: 246
+    verbatim_hex: 9dab1a8aafb72f36a91bab1aa01fa7c000
+    text: The Altar of the Wind.
+  dlg_247:
+    id: 247
+    verbatim_hex: 8ab71bab1aa5b2b728b036a91b1d05b6b3b51faabf24b2341c1faa2db605a9af461faac000
+    text: 'At the bottom of the
+
+      spring, something is
+
+      flowing.'
+  dlg_248:
+    id: 248
+    verbatim_hex: 9d928a529d2db61bab1a8f928e978d36a905b7ab1aa092978d6900
+    text: 'TIAMAT is the FIEND of
+
+      the WIND·c3·c3'
+  dlg_249:
+    id: 249
+    verbatim_hex: 8fb5491b3d1eba1fa74636b11aa62205b6a81a1c1a3a57b51aba35afa7c0059dab1a8f26448f35481ea42305a9af461faa1bb2661c25bfff1f2805b7ab1aa63ab72536a91bab1a8f26b5058aafb72fb6c0ff92b1281bab1a9da8b0b34505b2a9ff8f928e978d9cc000
+    text: 'From this window one can
+
+      see the entire world.
+
+      The Four Forces are
+
+      flowing together, into
+
+      the center of the Four
+
+      Altars. Into the Temple
+
+      of FIENDS.'
+  dlg_250:
+    id: 250
+    verbatim_hex: 9dab1a8f928e978dbe1ea5a44e38b55eaeb605b2b33a69ff8a29491f261ea6af26a705b5acb62cbf203b2029a8b9612441b3a805a6b22a2bafb6690592b72d1e95928c91bf1bab1a8f928e978d36a9058ea4b51cc000
+    text: 'The FIEND"s ball cracks
+
+      open·c3·c3 An ominous cloud
+
+      rises, and an evil shape
+
+      congeals·c3·c3
+
+      It is LICH, the FIEND of
+
+      Earth.'
+  dlg_251:
+    id: 251
+    verbatim_hex: 92b62d21bc26bf1bab1ab71fa72505b7aba421a7a8a92bb7401bab1a8f928e978d05b2a91bab1a8e2f1cbf203b05a7ac37556227b0bc2445a8b3c50592bfff948a9ba233ac4effb14624ab4605bcb2b81bab1aa935a61a4cff8fac23bf05a4b127bc2624414e3155291f05acb71ea9afa4b02cc4c400
+    text: 'Is it you, the tinder
+
+      that defeated the FIEND
+
+      of the Earth, and
+
+      disturbed my sleep?
+
+      I, KARY will now show
+
+      you the force of Fire,
+
+      and you shall burn in
+
+      its flames!!'
+  dlg_252:
+    id: 252
+    verbatim_hex: 9dab1a8f928e978dbe1ea5a44e2db605b6ab395323a7bfffa8b9a4b335391faa05a4afaf1bab1aba3925c00591b2bfff91b2bfff91b2690591b2ba43b2b2afab2fa7bc1b2ea7a42305a6ab5f452a1a34bfff949b8a948e971b1d058f928e978d36a91bab1aa03925c000
+    text: 'The FIEND"s ball is
+
+      shattered, evaporating
+
+      all the water.
+
+      Ho, Ho, Ho·c3·c3
+
+      How foolhardy to dare
+
+      challenge me, KRAKEN the
+
+      FIEND of the Water.'
+  dlg_253:
+    id: 253
+    verbatim_hex: 95acaaabb7b11f4725b8b3b71ea9b54905b7ab1a8f928e978dbe1ea5a44e69059cb2bf5026ff41b91aa6491a1c3005a9a4b5690592bfff9d928a529d1bab1a8f928e978d36a905b7ab1aa01f27baac4effb1464fb8b720b105a8b1a71b2ebc26b520a732b1b7b823c4c400
+    text: 'Lightning erupts from
+
+      the FIEND"s ball·c3·c3
+
+      So, you have come this
+
+      far·c3·c3
+
+      I, TIAMAT the FIEND of
+
+      the Wind will now put an
+
+      end to your adventure!!'
+  dlg_254:
+    id: 254
+    verbatim_hex: a0ab39c5c505a2b2b8382224b32baeff95a8a9a81f30abc500
+    text: 'What??
+
+      You can speak Lefeinish?'
+  dlg_255:
+    id: 255
+    verbatim_hex: 9dab251aac1ea42428b11ab3af39a805b2b11bab1aa9afb2356905a2b2b8243ab61ab6b2341c1faa69058eb961c56900
+    text: 'There is a stone plate
+
+      on the floor·c3·c3
+
+      You sense something·c3·c3
+
+      Evil?·c3·c3'
