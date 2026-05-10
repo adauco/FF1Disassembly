@@ -2,6 +2,12 @@
 # Names + prices from bank_0A / lut_ItemPrices (same as equipment export).
 #
 # Includes keys, tents, herbs, etc. as unified by the original item table.
+#
+# restores_hp (optional for item_ids 22–25):
+#   Written to bin/0E_useitem_restores_hp.inc by tools/apply_data_yaml.py (phase A).
+#   HP healed when the item is used out of battle. For TENT/CABIN/HOUSE the value applies to
+#   the whole party (overworld only). For HEAL potion it applies to the selected single target.
+#   Omit restores_hp for an id to leave that byte in the bin unchanged.
 
 items:
 - item_id: 0
@@ -73,15 +79,19 @@ items:
 - item_id: 22
   name: TENT
   price_gold: 75
+  restores_hp: 30        # whole party, overworld only
 - item_id: 23
   name: CABIN
   price_gold: 250
+  restores_hp: 60        # whole party, overworld only
 - item_id: 24
   name: HOUSE
   price_gold: 3000
+  restores_hp: 120       # whole party, overworld only; also restores MP if you save
 - item_id: 25
   name: HEAL@P
   price_gold: 60
+  restores_hp: 30        # single target
 - item_id: 26
   name: PURE@P
   price_gold: 75

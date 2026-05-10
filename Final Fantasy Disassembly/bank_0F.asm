@@ -13,6 +13,7 @@
 .export DrawOBSprite, DrawCursor, WaitForVBlank_L, DrawBox, LoadMenuCHRPal, LoadPrice
 .export lut_RNG, SwapBtlTmpBytes_L, FormatBattleString_L, BattleScreenShake_L, DrawBattleMagicBox_L, BattleRNG_L
 .export BattleWaitForVBlank_L, Battle_WritePPUData_L, Battle_ReadPPUData_L, CallMinimapDecompress
+.export BattleDraw_AddBlockToBuffer
 .export DrawCombatBox_L, DrawBattleItemBox_L, DrawDrinkBox_L, UndrawNBattleBlocks_L, DrawCommandBox_L, DrawRosterBox_L
 .export BattleCrossPageJump_L, ClearBattleMessageBuffer_L
 
@@ -1866,7 +1867,7 @@ NewGame_LoadStartingStats:
     BCC :+
       CMP #CLS_KN
       BCS :+
-        LDA #$02                ; start with 2 MP
+        LDA #$05                ; start with 5 MP
         STA ch_curmp, X
         STA ch_maxmp, X
   : RTS

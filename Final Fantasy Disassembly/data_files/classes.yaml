@@ -42,7 +42,7 @@ classes:
     name: JAGUAR
     stats:
       starting_hp: 45
-      strength: 30
+      strength: 40
       agility: 15
       intelligence: 10
       vitality: 20
@@ -64,7 +64,7 @@ classes:
       luck: 15
       damage: 2
       hit_rate: 5
-      evade: 58
+      evade: 78
       magic_defense: 15
 
   - id: 2
@@ -72,13 +72,13 @@ classes:
     name: Bl.BELT
     stats:
       starting_hp: 33
-      strength: 5
+      strength: 15
       agility: 5
       intelligence: 5
       vitality: 20
       luck: 5
-      damage: 2
-      hit_rate: 5
+      damage: 5
+      hit_rate: 10
       evade: 53
       magic_defense: 10
 
@@ -87,30 +87,30 @@ classes:
     name: RedMAGE
     stats:
       starting_hp: 30
-      strength: 10
+      strength: 12
       agility: 10
-      intelligence: 10
+      intelligence: 12
       vitality: 5
       luck: 5
       damage: 5
       hit_rate: 7
       evade: 58
-      magic_defense: 20
+      magic_defense: 25
 
   - id: 4
     constant: CLS_WM
     name: Wh.MAGE
     stats:
-      starting_hp: 28
+      starting_hp: 30
       strength: 5
       agility: 5
-      intelligence: 15
+      intelligence: 18
       vitality: 10
       luck: 5
       damage: 2
       hit_rate: 5
-      evade: 53
-      magic_defense: 20
+      evade: 55
+      magic_defense: 25
 
   - id: 5
     constant: CLS_BM
@@ -119,13 +119,13 @@ classes:
       starting_hp: 25
       strength: 1
       agility: 10
-      intelligence: 20
+      intelligence: 25
       vitality: 1
       luck: 10
       damage: 1
       hit_rate: 5
       evade: 58
-      magic_defense: 20
+      magic_defense: 25
 
   - id: 6
     constant: CLS_KN

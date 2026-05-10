@@ -508,6 +508,11 @@ btlmag_attacker_unk6875     = $6875 ; Enemy:  ai                    Player:  dam
 btlmag_attacker_unk6879     = $6879 ; Enemy:  high byte of GP       Player:  class
 btlmag_attacker_unk6883     = $6883 ; Enemy:  0                     Player:  level
 btlmag_attacker_unk6884     = $6884 ; Enemy:  damage                Player:  hit rate
+;; SABR/TMPR fix: same byte, used as the defender's in-battle hit-rate scratch
+;; slot during a magic cast targeting a player.  Aliased so the spell-effect
+;; code reads naturally; safe because nothing else in the magic flow touches
+;; $6884 between BtlMag_LoadPlayerDefenderStats and BtlMag_SavePlayerDefenderStats.
+btlmag_defender_hitrate     = $6884
 
 btlmag_defender_hp          = btl_mathbuf + (MATHBUF_MAGDEFENDERHP*2)  ; $687A
 btlmag_defender_numhitsmult = $687D
