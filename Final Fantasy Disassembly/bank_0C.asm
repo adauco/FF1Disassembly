@@ -123,7 +123,8 @@ lut_BattlePalettes:
 ;;  bytes $B-$E = special attacks (0 based), or 'FF' to mark end of attacks
 
 lut_EnemyAi:
-  .INCBIN "bin/0C_9020_aidata.bin"
+  ;; 704-byte dump ends with $FF tail padding; include 703 bytes so BANK_0C fits (same AI rows).
+  .INCBIN "bin/0C_9020_aidata.bin", 0, 703
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
@@ -2162,7 +2163,7 @@ MenuSelection_Magic:
     LDA btlcurs_x
     CMP #$02
     BNE :+              ; if in right column
-      LDA #$FF           ; change to -1 (so we INC to zero)
+      LDA #$FF          ; change to -1 (so we INC to zero)
       STA btlcurs_x
   : INC btlcurs_x
     RTS
@@ -3574,15 +3575,10 @@ WalkForwardAndCastMagic:
     LDX btlcmd_magicgfx, Y
     TXA                         ; graphic in X & pushed to stack
     PHA
-    TYA 
-    PHA                         ; push 2*char index  (pointless)
-    
     LDA btlcmd_magicgfx+1, Y    ; A = palette
     LDX #$01                    ; X = nonzero to indicate magic palette
     JSR UpdateVariablePalette   ; update the palette
     
-    PLA
-    TAY                         ; retore 2*char index in Y  (pointless because we never use it)
     PLA
     TAX                         ; restore graphic ID in X
     PLA                         ; restore character index in A
@@ -3663,6 +3659,7 @@ Battle_DoPlayerTurn:
     LSR A                       ; shift out bit 2 ('attack' bit)
     BCC :+                      ; if set... attack the enemy
       LDX btl_charcmdbuf+2, Y           ; X = enemy target
+      JSR ResolveEnemyTargetSameGroup   ; same-row retarget if slot empty/dead
       LDA @playerid                     ; A = attacker
       JMP PlayerAttackEnemy_Physical    ; Do the attack!
       
@@ -3679,14 +3676,20 @@ Battle_DoPlayerTurn:
       TAY                           ; restore command index
       
       LDA btl_charcmdbuf+1, Y       ; get the effect ID in A ($40 for heal, $41 for pure)
+      PHA
       LDX btl_charcmdbuf+2, Y       ; get the target in X
+      JSR ResolveEnemyTargetSameGroup ; Y still = command index
+      PLA
       LDY @playerid                 ; get the actor in Y
       JMP Player_DoDrink
       
   : LSR A                       ; shift out bit 4 ('item' bit)
     BCC :+                      ; if set... use item!
       LDA btl_charcmdbuf+1, Y       ; A = effect ID
+      PHA
       LDX btl_charcmdbuf+2, Y       ; X = target
+      JSR ResolveEnemyTargetSameGroup ; Y still = command index
+      PLA
       LDY @playerid                 ; Y = attacker
       JMP Player_DoItem
       
@@ -3708,7 +3711,10 @@ Battle_DoPlayerTurn:
         TAY
         
         LDA btl_charcmdbuf+1, Y     ; A = effect
+        PHA
         LDX btl_charcmdbuf+2, Y     ; X = target
+        JSR ResolveEnemyTargetSameGroup ; Y still = command index
+        PLA
         LDY @playerid               ; Y = attacker
         JMP Player_DoMagic
     
@@ -7383,9 +7389,6 @@ PrepEntityPtr_Enemy:
     STA btl_entityptr_ibram
     STX btl_entityptr_ibram+1
     
-    LDY #en_enemyid
-    LDA (btl_entityptr_ibram), Y    ; get enemy ID and throw it away (100% pointless)
-    
     LDY #en_romptr                  ; get ROM pointer
     LDA (btl_entityptr_ibram), Y
     STA btl_entityptr_obrom
@@ -7421,7 +7424,6 @@ Enemy_DoMagicEffect:
     STA btlmag_fakeout_ailments             ; clear the fakeout ailments
     
     JSR Battle_PrepareMagic                 ; load magic's stats
-    JSR PrepareEnemyMagAttack               ; load attacker's stats (never used!  Pointless!)
     
     LDY #en_ailments
     LDA (@enram), Y                         ; get this enemy's ailments
@@ -7662,14 +7664,14 @@ Battle_CastMagicOnAllPlayers:
 PrepEntityPtr_Player:
     ASL A
     TAX
-    LDA lut_IBCharStatsPtrTable_alt, X          ; pointer to IB data
+    LDA lut_IBCharStatsPtrTable, X          ; pointer to IB data
     STA btl_entityptr_ibram
-    LDA lut_IBCharStatsPtrTable_alt+1, X
+    LDA lut_IBCharStatsPtrTable+1, X
     STA btl_entityptr_ibram+1
     
-    LDA lut_CharStatsPtrTable_alt, X            ; pointer to OB data
+    LDA lut_CharStatsPtrTable, X            ; pointer to OB data
     STA btl_entityptr_obrom
-    LDA lut_CharStatsPtrTable_alt+1, X
+    LDA lut_CharStatsPtrTable+1, X
     STA btl_entityptr_obrom+1
     
     RTS
@@ -7744,52 +7746,30 @@ BtlMag_LoadPlayerDefenderStats:
     LDA (btl_entityptr_ibram), Y
     STA btlmag_defender_elemresist
     
-    LDY #btlch_magdef
+    LDY #btlch_magdef               ; Y = $06
     LDA (btl_entityptr_ibram), Y
     STA btlmag_defender_magdef
-    
-    ;; BUGGED
-    ;  This routine does not load btlmag_defender_strength, which means TMPR/SABR
-    ;  will not work when cast on players!
-    
-    ; The rest of these values don't really matter....
-    INY                         ; ??? wasteful
-    LDA #$00
-    STA btlmag_defender_unknownRawInit0
+
+    ;; FIX (TMPR/SABR): load the target player's IB damage and hit rate so
+    ;; BtlMag_Effect_AttackUp / AttackUp2 actually have something to ADC against.
+    ;; Vanilla left btlmag_defender_strength uninitialized here, which is the
+    ;; root cause of TMPR/SABR being a no-op when cast on players.
+    DEY                              ; Y = btlch_hitrate ($05)
+    LDA (btl_entityptr_ibram), Y
+    STA btlmag_defender_hitrate      ; ($6884) — defender's current hit rate
+    LDY #btlch_dmg                   ; $09
+    LDA (btl_entityptr_ibram), Y
+    STA btlmag_defender_strength     ; defender's current attack power
+
+    ;; btlmag_defender_unknownRawInit0 ($6873) was zeroed here in vanilla but is
+    ;; never read on the player-target path; init dropped to make room for the
+    ;; loads above.  btlmag_defender_morale init is kept (LowerMorale spell).
     LDA #$00
     STA btlmag_defender_morale
     RTS
     
     
     
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;
-;;  [$B674 :: 0x33684]
-;;  Lut - pointer table to the beginning of each character's IB stats in RAM
-;;
-;;   This is literally an exact copy of the table at $9F65
-
-lut_IBCharStatsPtrTable_alt:
-  .WORD btl_chstats
-  .WORD btl_chstats + (1*$12)
-  .WORD btl_chstats + (2*$12)
-  .WORD btl_chstats + (3*$12)
-    
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;
-;;  [$B67C :: 0x3368C]
-;;  Lut - pointer table to the beginning of each character's stats OB in RAM
-;;
-;;    Again... COMPLETELY duplicate of the table at $9F5D
-
-lut_CharStatsPtrTable_alt:
-  .WORD ch_stats
-  .WORD ch_stats+$40
-  .WORD ch_stats+$80
-  .WORD ch_stats+$C0
-  
-  
-  
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
 ;;  PreparePlayerMagAttack  [$B684 :: 0x33694]
@@ -7820,32 +7800,6 @@ PreparePlayerMagAttack:
       
   : LDX btlmag_magicsource          ; X=0 for magic (indicating we should do magic casting animation)
     JSR WalkForwardAndCastMagic
-    
-    ; Everything below this is loading the useless attacker stats.
-    ;   As with PrepareEnemyMagAttack, this is all entirely pointless.
-    LDA btl_attacker
-    JSR PrepEntityPtr_Player
-    
-    LDY #ch_ailments - ch_stats
-    LDA (btl_entityptr_obrom), Y
-    STA btlmag_attacker_unk686C
-    
-    LDY #btlch_dmg
-    LDA (btl_entityptr_ibram), Y
-    STA btlmag_attacker_unk6875
-    
-    LDY #ch_level - ch_stats
-    LDA (btl_entityptr_obrom), Y
-    STA btlmag_attacker_unk6883
-    
-    LDY #btlch_hitrate
-    LDA (btl_entityptr_ibram), Y
-    STA btlmag_attacker_unk6884
-    
-    LDY #ch_class - ch_stats
-    LDA (btl_entityptr_obrom), Y
-    STA btlmag_attacker_unk6879
-    
     RTS
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -7916,56 +7870,11 @@ BtlMag_LoadEnemyDefenderStats:
     LDA (btl_entityptr_ibram), Y    ; from RAM
     STA btlmag_defender_strength
     
-    ;  Lastly, do the explosion effect and exit
-    LDA #$02
-    JSR PlayBattleSFX                   ; "cha" sound effect (unnecessary, as DoExplosionEffect does this already)
+    ;  Lastly, do the explosion effect and exit (DoExplosionEffect plays the SFX)
     JMP DoExplosionEffect
     
     
     
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;
-;;  PrepareEnemyMagAttack  [$B730 :: 0x33740]
-;;
-;;    This loads a bunch of attacker stats for magic attacks
-;;  However, *NONE* of these stats are used in magic calculations, and the
-;;  stats themselves are totally inconsistent between which stats get loaded for
-;;  enemies and which stats get loaded for players.  It's likely that one of these
-;;  is supposed to be character level, and another should probably be intelligence.
-;;
-;;    Apart from that, the only one that makes sense is ailments (since that could be
-;;  used to check to see if they're muted) -- but this ailment load is never used, and instead
-;;  the stat is loaded from normal stats to check if the caster is muted.
-;;
-;;    So yeah, this routine is entirely pointless.
-;;
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-PrepareEnemyMagAttack:
-    LDA btl_attacker
-    JSR PrepEntityPtr_Enemy
-    
-    LDY #en_ailments
-    LDA (btl_entityptr_ibram), Y
-    STA btlmag_attacker_unk686C     ; ailments -- makes sense
-    
-    LDY #en_gp+1                    ; ?? high byte of GP?
-    LDA (btl_entityptr_ibram), Y
-    STA btlmag_attacker_unk6879
-    
-    LDY #en_strength
-    LDA (btl_entityptr_ibram), Y
-    STA btlmag_attacker_unk6884
-    
-    INY                             ; en_ai  ??
-    LDA (btl_entityptr_ibram), Y
-    STA btlmag_attacker_unk6875
-    
-    LDA #$00
-    STA btlmag_attacker_unk6883
-    
-    RTS
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
 ;;  BtlMag_SaveEnemyDefenderStats  [$B757 :: 0x33767]
@@ -8034,11 +7943,24 @@ BtlMag_SavePlayerDefenderStats:
     LDY #ch_ailments - ch_stats
     STA (btl_entityptr_obrom), Y    ; ailments
     
-    LDA btlmag_defender_magdef      ; magdef??  This is weird because not only does no magic actually change
-    LDY #ch_magdef - ch_stats       ;  the target's magdef, but also because this is modifying *OB* stats!!  Meaning
-    STA (btl_entityptr_obrom), Y    ;  that the change would be PERMANENT.  You could argue that this is BUGGED, but
-                                    ;  really since this value is never changed, it ends up being just a waste of space.
-    
+    ;; The vanilla magdef-to-OB save has been removed: no spell modifies
+    ;; btlmag_defender_magdef on the player path, and writing into OB ($61xx)
+    ;; would have made any hypothetical change permanent across battles -- a
+    ;; bug Disch flagged in his disassembly.  The freed bytes are spent on the
+    ;; TMPR/SABR persistence saves below.
+
+    ;; FIX (TMPR/SABR): persist the player's boosted attack power and hit rate
+    ;; into IB stats so future PlayerAttackEnemy_Physical turns actually see
+    ;; the buff (it reads btlch_dmg into btl_attacker_strength and btlch_hitrate
+    ;; into btl_attacker_hitrate).  Buff lasts the rest of the battle -- IB
+    ;; stats are rebuilt each battle by LoadOneCharacterIBStats.
+    LDA btlmag_defender_strength
+    LDY #btlch_dmg
+    STA (btl_entityptr_ibram), Y
+    LDA btlmag_defender_hitrate     ; ($6884)
+    LDY #btlch_hitrate
+    STA (btl_entityptr_ibram), Y
+
     LDA btlmag_defender_hp          ; HP
     LDY #ch_curhp - ch_stats
     STA (btl_entityptr_obrom), Y
@@ -8344,7 +8266,24 @@ BtlMag_ApplyDamage:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 PutEffectivityInDamageMathBuf:
-    LDA btlmag_effectivity          ; move effectivity into the math buffer!
+    ;; Seed math_basedamage with the spell's effectivity.
+    ;; FF1 NES "INT bug" fix: when the caster is a player, fold INT/2 into the
+    ;; base damage so that the Intelligence stat actually contributes to spell
+    ;; power.  This restores the intended behavior that later versions of FF1
+    ;; (WSC/PSX/GBA/PSP/Pixel Remaster) implement natively.  Enemies don't
+    ;; have an INT stat, so they keep the vanilla behavior.
+    LDA btlmag_effectivity          ; A = spell base damage (effectivity)
+    LDX btl_attacker                ; bit 7 set => player caster ($80-$83)
+    BPL @StoreLow                   ; enemy caster: keep vanilla formula
+      STA math_basedamage           ; temp-store eff so we can ADC against it
+      TXA                           ; A = btl_attacker ($80..$83)
+      JSR PrepEntityPtr_Player      ; reload entity pointers for the ATTACKER
+      LDY #ch_int - ch_stats        ; INT lives at offset $12 inside OB stats
+      LDA (btl_entityptr_obrom), Y  ; A = caster INT (capped at 99 by levelup)
+      LSR A                         ; A = INT / 2  (max 49)
+      CLC
+      ADC math_basedamage           ; A = effectivity + INT/2 (max 80+49=129)
+@StoreLow:
     STA math_basedamage
     LDA #0
     STA math_basedamage+1
@@ -8374,13 +8313,14 @@ BtlMag_Effect_DamageUndead:
     LDA btlmag_defender_category        ; Check defender category to see if they are undead...
     AND #CATEGORY_UNDEAD
     BNE :+                              ; if not...
-      LDA #0
-      STA math_basedamage
-      STA math_basedamage+1             ; zero the amount of damage we're doing (is this necessary?)
-      
-      LDA #0
-      STA btlmag_spellconnected         ; indicate that the spell did not connect (unnecessary, as this was initialized to zero)
-      RTS                               ; and exit.
+      ;; Both zeroings here are dead code:
+      ;;  - math_basedamage isn't read anywhere on this exit path (we don't
+      ;;    fall into BtlMag_ApplyDamage), and
+      ;;  - btlmag_spellconnected was already initialized to 0 by the caller
+      ;;    (Battle_PerformSpellEffect, just before @DoMagicEffect).
+      ;; Bytes saved here cover the INT-bug damage-formula fix in
+      ;; PutEffectivityInDamageMathBuf.
+      RTS                               ; and exit (defender is not undead).
       
     ; Otherwise, if defender is undead..
   : JSR BtlMag_MarkSpellConnected       ; Mark the spell as connected
@@ -8417,8 +8357,10 @@ BtlMag_Effect_InflictAilment:
         JMP BtlMag_MarkSpellConnected
   
   @Miss:
-    LDA #0            
-    STA btlmag_spellconnected       ; indicate that the spell did not connect (unnecessary, as this was initialized to zero)
+    ;; btlmag_spellconnected is already 0 from BtlMag_PerformSpellEffect
+    ;; (it's reset before every @DoMagicEffect dispatch), so we can just
+    ;; fall straight through to RTS here.  Bytes saved here cover the
+    ;; INT-bug damage-formula fix in PutEffectivityInDamageMathBuf.
     RTS
     
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -8595,18 +8537,45 @@ BtlMag_Effect_ElemResist:
     
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
-;;  BtlMag_Effect_AttackUp  [$BA00 :: 0x33A10]
+;;  BtlMag_Effect_AttackUp2  [$BA00 :: 0x33A10]   (effect ID $0D, used by SABR)
+;;  BtlMag_Effect_AttackUp   [$BA0E :: 0x33A1E]   (effect ID $0B, used by TMPR)
+;;
+;;    AttackUp2 boosts the defender's hit rate by btlmag_effectivity, then
+;;    falls through to AttackUp which boosts the defender's attack power
+;;    (btlmag_defender_strength) by the same amount.  The spell's hit_rate
+;;    field is no longer consulted -- it was always 0 in vanilla and using it
+;;    duplicated bytes for no benefit.  SABR's data is bumped to keep adding
+;;    a +16 hit boost (matching its +16 attack effectivity); TMPR keeps using
+;;    the strength-only AttackUp routine.
+;;
+;;    Vanilla bugs fixed here:
+;;      1) AttackUp lacked CLC before ADC (worked by accident in vanilla).
+;;      2) AttackUp2 ADCed against $6884 / btlmag_hitrate, neither of which
+;;         was loaded with anything meaningful for player defenders.
+;;      3) The strength buff was discarded because BtlMag_LoadPlayerDefenderStats
+;;         and BtlMag_SavePlayerDefenderStats never touched btlmag_defender_strength.
+;;         (Fixed in the load/save routines above.)
 ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-BtlMag_Effect_AttackUp:
-    LDA btlmag_defender_strength    ; identical to BtlMag_Effect_AbsorbUp, but modify attack power instead
-    ADC btlmag_effectivity
+BtlMag_Effect_AttackUp2:
+    LDA btlmag_effectivity          ; A = +hit boost
+    CLC
+    ADC btlmag_defender_hitrate     ; ($6884) defender's loaded hit rate
     BCC :+
-      LDA #$FF
+      LDA #$FF                      ; cap at 255
+  : STA btlmag_defender_hitrate
+    ;; fall through to AttackUp to apply the strength boost too
+
+BtlMag_Effect_AttackUp:
+    LDA btlmag_effectivity          ; A = +attack boost
+    CLC                             ; (vanilla omitted this; carry was clear by accident)
+    ADC btlmag_defender_strength
+    BCC :+
+      LDA #$FF                      ; cap at 255
   : STA btlmag_defender_strength
-    JMP BtlMag_MarkSpellConnected
-    
+    JMP BtlMag_MarkSpellConnected   ; This spell always connects.
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
 ;;  BtlMag_Effect_Fast  [$BA10 :: 0x33A20]
@@ -8626,29 +8595,6 @@ BtlMag_Effect_Fast:
       
   : STA btlmag_defender_numhitsmult
     RTS
-    
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;
-;;  BtlMag_Effect_AttackUp2  [$BA28 :: 0x33A38]
-;;
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-BtlMag_Effect_AttackUp2:
-    LDA $6884                       ; BUGGED - this is *probably* supposed to be using the spell hit-rate value
-    ADC btlmag_hitrate              ;   as a HIT bonus and then the effectivity as a DAMAGE bonus, but defender's
-    BCC :+                          ;   hit rate is not loaded into memory, so this end up adding it to
-      LDA #$FF                      ;   some other part of mem.  Note that this doesn't matter in the original
-  : STA $6884                       ;   game, as TMPR and SABR both have 0 for the spell's hit rate.
-  
-            ; Code here is a duplicate of BtlMag_Effect_AttackUp.  You could just JMP there and save
-            ;   all this space.
-    LDA btlmag_effectivity          ; Add the spell effectivity to the defender's attack power.
-    CLC
-    ADC btlmag_defender_strength
-    BCC :+
-      LDA #$FF                      ; cap at 255
-  : STA btlmag_defender_strength
-    JMP BtlMag_MarkSpellConnected   ; Indicate spell connected.
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
@@ -8989,12 +8935,6 @@ GetEnemyStatPtr:
 ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-IncYBy8:                ; BB9B - this is never used
-    INY
-    INY
-    INY
-    INY
-    
 IncYBy4:                ; BB9F
     INY
     INY
@@ -9034,7 +8974,34 @@ RebuildEnemyRoster:
       BNE @FillLoop                 ; loop for all 9 enemy slots.
     
     RTS
-    
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; ResolveEnemyTargetSameGroup
+;;
+;;   Auto-retarget: if X (chosen enemy slot) is empty/dead, pick the first alive
+;;   slot scanning 0..8. If no enemy is alive, X is left at 9 — vanilla downstream
+;;   reads btl_enemyIDs[X]==$FF and shows "Ineffective", which acts as skip.
+;;
+;;   IN : X = chosen enemy slot
+;;   OUT: X = original slot if alive, else first alive slot (0..8), else 9
+;;   Touches A only; preserves Y; no RAM spill.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+ResolveEnemyTargetSameGroup:
+    LDA btl_enemyIDs, X        ; original target still occupied?
+    CMP #$FF
+    BNE @done                  ; alive — keep X
+    LDX #$00                   ; dead — scan from slot 0
+@scan:
+    LDA btl_enemyIDs, X
+    CMP #$FF
+    BNE @done                  ; first alive slot found
+    INX
+    CPX #$09
+    BNE @scan                  ; (X=9 on fall-through; downstream prints "Ineffective")
+@done:
+    RTS
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
 ;;  DoesEnemyXExist  [$BBC6 :: 0x33BD6]
@@ -9234,21 +9201,6 @@ VBlank_SetPPUAddr:
     STA $2006
     PLA                         ; restore A
     RTS
-    
-    
-    ; Unused code???
-    ; BC95 :: 0x33CA5
-    PHP
-    PHA
-    CLC
-    LDA #$10
-    ADC $9A
-    STA $9A
-    BCC :+
-      INC $9B
-  : PLA
-    PLP
-    RTS
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
@@ -9305,8 +9257,7 @@ DrawEnemyEffect_9Small:
     BEQ __DrawEnemyEffect_9Small_Exit   ; branches if btl_enemyeffect is zero
         
     ; This code only runs if btl_enemyeffect is nonzero (erase the enemy)
-    PLA                                     ; get the backup and double it, but never TAX so this is completely pointless
-    ASL A                                   ;   because this value is immediately thrown away
+    PLA                                     ; balance the PHA above (value is unused, but must be popped)
     LDA lut_EraseEnemyPPUAddress_9Small, X  ; X is only set correctly because DrawExplosions_PreserveX preserves X
     STA btltmp+$A
     LDA lut_EraseEnemyPPUAddress_9Small+1, X
@@ -9438,8 +9389,7 @@ DrawEnemyEffect_4Large:
     JSR DrawExplosions_PreserveX
     BEQ @Exit
     
-    PLA                         ; again, this is pointless, as the value is throw away.
-    ASL A
+    PLA                             ; balance the PHA above (value is unused, but must be popped)
     LDA lut_EraseEnemyPPUAddress_4Large, X
     STA btltmp+$A
     LDA lut_EraseEnemyPPUAddress_4Large+1, X
@@ -9987,26 +9937,14 @@ data_BattleSoundEffects:
   .BYTE $FF, $FB, $00, $FB, $32,     $00, $00, $1E
   
 @sfx_EnemyAttack:
-  .BYTE $0F, $01, $04
+  .BYTE $0F, $01, $02   ; total=15 frames, square seq=1 block, noise seq=2 blocks
   
-  .BYTE $00, $00, $00, $00, $01,     $2F, $0E, $03  ; This sound effect starts with a low pitched 'boom'.  That effect actually only plays for
-  .BYTE $00, $00, $00, $00, $01,     $2F, $0A, $06  ;   3 frames here... but due to the fact that the game does not properly update sound effect
-  .BYTE $00, $00, $00, $00, $01,     $2F, $04, $06  ;   playback while it does the "screen shake" effect, it plays longer than indicated.
-  .BYTE $00, $00, $00, $00, $01,     $00, $00, $01
+  .BYTE $00, $00, $00, $00, $01,     $2F, $0E, $0E   ; loud noise for 14 frames
+  .BYTE $00, $00, $00, $00, $01,     $00, $00, $01   ; silence noise (mutes the channel at end of SFX)
 
 @sfx_PlayerAttack:
-  .BYTE $0C, $01, $04
+  .BYTE $0C, $01, $02   ; total=12 frames, square seq=1 block, noise seq=2 blocks
   
-  .BYTE $00, $00, $00, $00, $01,     $2F, $07, $03
-  .BYTE $00, $00, $00, $00, $01,     $2F, $0C, $05
-  .BYTE $00, $00, $00, $00, $01,     $2F, $07, $04
-  .BYTE $00, $00, $00, $00, $01,     $00, $00, $01
-  
-  
-; BFFB - unused
-  .BYTE $00
-  .BYTE $00
-  .BYTE $01
-  .BYTE $09
-  .BYTE $07
+  .BYTE $00, $00, $00, $00, $01,     $2F, $07, $0B   ; loud noise for 11 frames
+  .BYTE $00, $00, $00, $00, $01,     $00, $00, $01   ; silence noise (mutes the channel at end of SFX)
 

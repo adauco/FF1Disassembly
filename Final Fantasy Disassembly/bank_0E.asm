@@ -1,6 +1,7 @@
 .include "variables.inc"
 .include "macros.inc"
 .include "Constants.inc"
+.include "bin/0E_useitem_restores_hp.inc"
 
 .export PrintNumber_2Digit, PrintPrice, PrintCharStat, PrintGold
 .export TalkToObject, EnterLineupMenu, NewGamePartyGeneration
@@ -7046,8 +7047,8 @@ UseItem_Tent:
     BCS @CantUse            ;  if set (in standard map), can't use tent here
 
     DEC item_tent           ; otherwise... remove 1 tent from the inventory
-    LDA #30
-    JSR MenuRecoverPartyHP  ; give 30 HP to the whole party
+    LDA #USEITEM_LUT_TENT
+    JSR MenuRecoverPartyHP  ; give HP to the whole party (amount from lut)
     LDA #$1A
     JSR MenuSaveConfirm     ; and bring up confirm save screen (with description text $1A)
     JMP EnterItemMenu       ; then re-enter item menu (need to re-enter, because screen needs full redrawing)
@@ -7068,7 +7069,7 @@ UseItem_Cabin:
     LSR A
     BCS @CantUse
     DEC item_cabin          ; remove cabins from inventory instead of tents
-    LDA #60                 ;  recover 60 HP instead of 30
+    LDA #USEITEM_LUT_CABIN
     JSR MenuRecoverPartyHP
     LDA #$1C                ; and use different description strings
     JSR MenuSaveConfirm
@@ -7090,8 +7091,8 @@ UseItem_House:
     BCS @CantUse            ;  if set (not on overworld), can't use house here
 
     DEC item_house          ; otherwise... remove a house from our inventory
-    LDA #120
-    JSR MenuRecoverPartyHP  ; give the whole party 120 HP
+    LDA #USEITEM_LUT_HOUSE
+    JSR MenuRecoverPartyHP  ; give the whole party HP (amount from lut)
     LDA #$1E
     JSR MenuSaveConfirm     ; bring up the save confirmation screen.  (description text $1E)
 
@@ -7172,8 +7173,8 @@ UseItem_Heal:
     CMP #$02
     BEQ _UseItem_Heal_CantUse  ; if stone... can't use
 
-    LDA #30                    ; otherwise.. can use!
-    JSR MenuRecoverHP_Abs      ;   recover 30 HP for target (index is still in X).  Can use _Abs version
+    LDA #USEITEM_LUT_HEAL    ; otherwise.. can use! recover HP for target (index still in X)
+    JSR MenuRecoverHP_Abs      ;   Can use _Abs version because we already checked the ailments
     JSR DrawItemTargetMenu     ;   because we already checked the ailments
     JSR MenuWaitForBtn_SFX     ; then redraw the menu to reflect the HP change, and wait for the user to press a button
 

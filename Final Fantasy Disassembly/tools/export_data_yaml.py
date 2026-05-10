@@ -46,6 +46,15 @@ NUM_MAGIC_ROWS = NUM_SPELLS + NUM_POTIONS + NUM_ENEMY_ATTACKS  # 92
 NUM_ENEMIES = 128
 NUM_CONSUMABLES = TC_WEP_START  # items $00 .. $1B
 
+# bin/0E_useitem_restores_hp.inc — USEITEM_LUT_* (item_ids 22–25)
+SYM_USEITEM_RESTORES_HP = {
+    "USEITEM_LUT_TENT": 22,
+    "USEITEM_LUT_CABIN": 23,
+    "USEITEM_LUT_HOUSE": 24,
+    "USEITEM_LUT_HEAL": 25,
+}
+DEFAULT_USEITEM_RESTORES_HP = {22: 30, 23: 60, 24: 120, 25: 30}
+
 PRG_BANK_SIZE = 16384
 NES_HDR = 16
 BANK_INDEX = {"0D": 13}
@@ -282,15 +291,33 @@ def export_all() -> None:
             }
         )
 
+    hp_inc = BIN / "0E_useitem_restores_hp.inc"
+    restores_by_id = dict(DEFAULT_USEITEM_RESTORES_HP)
+    if hp_inc.exists():
+        for raw in hp_inc.read_text(encoding="utf-8").splitlines():
+            line = raw.split(";", 1)[0].strip()
+            if "=" not in line:
+                continue
+            left, _, right = line.partition("=")
+            sym = left.strip()
+            iid = SYM_USEITEM_RESTORES_HP.get(sym)
+            if iid is None:
+                continue
+            try:
+                restores_by_id[iid] = int(right.strip(), 0)
+            except ValueError:
+                continue
+
     consumables: list[dict] = []
     for item_id in range(NUM_CONSUMABLES):
-        consumables.append(
-            {
-                "item_id": item_id,
-                "name": item_name_from_bank_a(bank_a, item_id, dec),
-                "price_gold": prices[item_id],
-            }
-        )
+        row: dict = {
+            "item_id": item_id,
+            "name": item_name_from_bank_a(bank_a, item_id, dec),
+            "price_gold": prices[item_id],
+        }
+        if item_id in restores_by_id:
+            row["restores_hp"] = restores_by_id[item_id]
+        consumables.append(row)
 
     def dump(path: Path, header: str, payload: dict) -> None:
         text = header.rstrip() + "\n\n"
@@ -320,7 +347,7 @@ def export_all() -> None:
     )
 
     dump(
-        df / "magis.yaml",
+        df / "magic.yaml",
         """# Magic — exported from bin/0C_81E0_magicdata.bin (bank_0C lut_MagicData).
 #
 # Layout: 8 bytes per row × ($40 spells + $02 potions + $1A enemy attacks) = $2E0 bytes.
@@ -348,13 +375,16 @@ def export_all() -> None:
         """# Consumables — non-weapon/armor item IDs $00 .. $1B (28 entries before TCITYPE_WEPSTART).
 # Names + prices from bank_0A / lut_ItemPrices (same as equipment export).
 #
+# restores_hp (item_ids 22–25): from bin/0E_useitem_restores_hp.inc (USEITEM_LUT_*).
+#   Party-wide for TENT/CABIN/HOUSE; single target for HEAL potion.
+#
 # Includes keys, tents, herbs, etc. as unified by the original item table.
 """,
         {"items": consumables},
     )
 
     print(f"Wrote {df / 'equipment.yaml'}")
-    print(f"Wrote {df / 'magis.yaml'}")
+    print(f"Wrote {df / 'magic.yaml'}")
     print(f"Wrote {df / 'enemies.yaml'}")
     print(f"Wrote {df / 'consumables.yaml'}")
 
