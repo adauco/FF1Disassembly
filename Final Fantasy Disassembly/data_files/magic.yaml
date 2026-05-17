@@ -776,12 +776,11 @@ spells:
   graphic: 216
   palette: 40
   unused: 0
+# HEAL / PURE bottles: shop gold price + menu name live in consumables.yaml (item_id = shop_item_id).
 potions:
 - magic_row: 64
   index_in_potions: 0
   shop_item_id: 25
-  name: HEAL@P
-  price_gold: 60
   hit_rate: 0
   effectivity: 16
   element: 0
@@ -793,8 +792,6 @@ potions:
 - magic_row: 65
   index_in_potions: 1
   shop_item_id: 26
-  name: PURE@P
-  price_gold: 75
   hit_rate: 0
   effectivity: 4
   element: 0

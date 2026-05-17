@@ -18,4 +18,5 @@ fi
 "$VENV/bin/python" "$ROOT/tools/apply_field_dialogue.py"
 "$VENV/bin/python" "$ROOT/tools/apply_hero_palettes_yaml.py" "$ROOT/data_files/hero_battle_menu_palettes.yaml"
 "$VENV/bin/python" "$ROOT/tools/sync_class_chr_to_bank09.py" --quiet
+"$VENV/bin/python" "$ROOT/tools/sync_enemy_chr_to_banks.py" --quiet
 bash "$ROOT/build_mac.sh"

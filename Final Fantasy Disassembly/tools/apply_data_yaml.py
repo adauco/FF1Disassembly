@@ -52,8 +52,6 @@ LUT_ITEM_PRICES_OFF = LUT_ITEM_PRICES_CPU - 0x8000  # 0x3C00 within bank_0D.bin
 LUT_ENEMY_ATTACK_PTR_CPU = 0xB600
 ENEMY_NAMES_CPU = 0x94E0
 
-POTION_SHOP_ITEM_IDS = (0x19, 0x1A)
-
 # consumables.yaml restores_hp → bin/0E_useitem_restores_hp.inc (LDA # immediates for UseItem_*)
 CONSUMABLE_RESTORES_HP_ITEM_IDS = {
     22: "USEITEM_LUT_TENT",
@@ -228,7 +226,11 @@ def _u16(v: object, field: str) -> int:
 
 
 def collect_prices(data_files: Path) -> dict[int, int]:
-    """Merge price_gold from all YAMLs; error if same item_id differs."""
+    """Merge price_gold from all YAMLs; error if same item_id differs.
+
+    consumables.yaml is canonical for any item_id listed there (including HEAL/PURE potion IDs 25–26):
+    magic.yaml potions must omit price_gold for those shop_item_ids.
+    """
     prices: dict[int, int] = {}
 
     def add(item_id: int, price: int, src: str) -> None:
@@ -237,6 +239,9 @@ def collect_prices(data_files: Path) -> dict[int, int]:
                 f"Conflicting price for item_id {item_id}: {prices[item_id]} vs {price} ({src})"
             )
         prices[item_id] = price
+
+    cons = yaml.safe_load((data_files / "consumables.yaml").read_text(encoding="utf-8"))
+    consumable_item_ids = {int(it["item_id"]) for it in (cons.get("items") or [])}
 
     eq = yaml.safe_load((data_files / "equipment.yaml").read_text(encoding="utf-8"))
     for w in eq.get("weapons") or []:
@@ -248,13 +253,21 @@ def collect_prices(data_files: Path) -> dict[int, int]:
     for s in mg.get("spells") or []:
         add(int(s["item_id"]), _u16(s["price_gold"], "price_gold"), "magis.spells")
     for p in mg.get("potions") or []:
-        add(int(p["shop_item_id"]), _u16(p["price_gold"], "price_gold"), "magis.potions")
+        sid = int(p["shop_item_id"])
+        if sid in consumable_item_ids:
+            continue
+        pg = p.get("price_gold")
+        if pg is None:
+            raise ValueError(
+                f"magis.potions shop_item_id={sid}: price_gold required "
+                f"(add item_id {sid} to consumables.yaml or set price_gold here)"
+            )
+        add(sid, _u16(pg, "price_gold"), "magis.potions")
     for e in mg.get("enemy_attacks") or []:
         mi = int(e["magic_row"])
         idx = (MG_START + mi) & 0xFF
         add(idx, _u16(e["price_gold"], "price_gold"), "magis.enemy_attacks")
 
-    cons = yaml.safe_load((data_files / "consumables.yaml").read_text(encoding="utf-8"))
     for it in cons.get("items") or []:
         add(int(it["item_id"]), _u16(it["price_gold"], "price_gold"), "consumables.items")
 
@@ -471,6 +484,9 @@ def phase_a(disasm: Path, data_files: Path) -> None:
         print("apply_data_yaml: updated bin/0C_8520_enemydata.bin")
         any_change = True
 
+    cons = yaml.safe_load((data_files / "consumables.yaml").read_text(encoding="utf-8"))
+    consumable_item_ids = {int(it["item_id"]) for it in (cons.get("items") or [])}
+
     # --- names (best-effort) ---
     bank_a = bytearray((disasm / "bank_0A.dat").read_bytes())
     na = False
@@ -484,9 +500,10 @@ def phase_a(disasm: Path, data_files: Path) -> None:
         if patch_item_name_if_changed(bank_a, int(s["item_id"]), s.get("name"), enc, "spell"):
             na = True
     for p in mg.get("potions") or []:
-        if patch_item_name_if_changed(
-            bank_a, int(p["shop_item_id"]), p.get("name"), enc, "potion"
-        ):
+        sid = int(p["shop_item_id"])
+        if sid in consumable_item_ids:
+            continue
+        if patch_item_name_if_changed(bank_a, sid, p.get("name"), enc, "potion"):
             na = True
     # Enemy attack display names: lut_EnemyAttack ($B600)
     lut_ea = LUT_ENEMY_ATTACK_PTR_CPU - 0x8000
@@ -515,7 +532,6 @@ def phase_a(disasm: Path, data_files: Path) -> None:
             na = True
             print(f"  enemy_attack attack_index={idx}: name patch ({atk_slot} byte slot)")
 
-    cons = yaml.safe_load((data_files / "consumables.yaml").read_text(encoding="utf-8"))
     if patch_consumable_restores_hp_inc(b / "0E_useitem_restores_hp.inc", cons.get("items") or []):
         print("apply_data_yaml: updated bin/0E_useitem_restores_hp.inc")
         any_change = True

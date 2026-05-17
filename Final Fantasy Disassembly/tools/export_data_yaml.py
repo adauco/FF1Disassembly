@@ -222,23 +222,24 @@ def export_all() -> None:
         row = magic_bin[base_p + i * 8 : base_p + (i + 1) * 8]
         mi = NUM_SPELLS + i
         shop_item_id = POTION_ITEM_IDS[i]
-        potions.append(
-            {
-                "magic_row": mi,
-                "index_in_potions": i,
-                "shop_item_id": shop_item_id,
-                "name": item_name_from_bank_a(bank_a, shop_item_id, dec),
-                "price_gold": prices[shop_item_id],
-                "hit_rate": row[0],
-                "effectivity": row[1],
-                "element": row[2],
-                "target": row[3],
-                "effect": row[4],
-                "graphic": row[5],
-                "palette": row[6],
-                "unused": row[7],
-            }
-        )
+        entry = {
+            "magic_row": mi,
+            "index_in_potions": i,
+            "shop_item_id": shop_item_id,
+            "hit_rate": row[0],
+            "effectivity": row[1],
+            "element": row[2],
+            "target": row[3],
+            "effect": row[4],
+            "graphic": row[5],
+            "palette": row[6],
+            "unused": row[7],
+        }
+        # Names + shop prices for inventory items $00–$1B are exported in consumables.yaml only.
+        if shop_item_id >= NUM_CONSUMABLES:
+            entry["name"] = item_name_from_bank_a(bank_a, shop_item_id, dec)
+            entry["price_gold"] = prices[shop_item_id]
+        potions.append(entry)
 
     enemy_attacks: list[dict] = []
     base_e = base_p + NUM_POTIONS * 8
@@ -354,7 +355,7 @@ def export_all() -> None:
 # Field names match MAGDATA_* in Constants.inc + bank_0C.asm comments.
 #
 # spells: item_id = MG_START ($B0 = 176) + spell index (0..63). Names/prices from item table.
-# potions: same 8-byte magic rows $40-$41; names/prices use shop_item_id $19/$1A (25/26 dec) — HEAL/PURE bottles.
+# potions: same 8-byte magic rows $40-$41; shop_item_id $19/$1A (HEAL/PURE). Name + price_gold are in consumables.yaml only.
 # enemy_attacks: rows after spells+potions; names from lut_EnemyAttack ($B600), not the class-name block at $F0+.
 """,
         {"spells": spells, "potions": potions, "enemy_attacks": enemy_attacks},

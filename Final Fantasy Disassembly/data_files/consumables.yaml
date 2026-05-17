@@ -1,5 +1,6 @@
 # Consumables — non-weapon/armor item IDs $00 .. $1B (28 entries before TCITYPE_WEPSTART).
 # Names + prices from bank_0A / lut_ItemPrices (same as equipment export).
+# HEAL / PURE potions (item_id 25–26): canonical name + price_gold here; magic.yaml potions list only battle stats.
 #
 # Includes keys, tents, herbs, etc. as unified by the original item table.
 #
@@ -89,9 +90,9 @@ items:
   price_gold: 3000
   restores_hp: 120       # whole party, overworld only; also restores MP if you save
 - item_id: 25
-  name: HEAL@P
-  price_gold: 60
-  restores_hp: 30        # single target
+  name: HLx3@P
+  price_gold: 180
+  restores_hp: 90        # single target
 - item_id: 26
   name: PURE@P
   price_gold: 75
